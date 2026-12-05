@@ -1,0 +1,213 @@
+.Footer {
+  background: #f5f5f5;
+  padding: 0 1.25rem;
+}
+.Wrapper {
+  border-radius: 12px;
+  background: #fff;
+  padding: 3.75rem 0 0;
+  overflow: hidden;
+}
+.Grid {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  column-gap: 4vw;
+  row-gap: 3rem;
+  padding: 0 2.5rem;
+}
+.FooterHeader {
+  max-width: 19ch;
+  margin-bottom: 2rem;
+}
+.LinksHeader {
+  margin: 0 0 0.5rem;
+}
+.Links {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  column-gap: 1rem;
+  row-gap: 2rem;
+}
+.LinksSolutions {
+  grid-column: span 3;
+}
+.LinksSolutionsList {
+  column-count: 3;
+  column-gap: 1rem;
+}
+.FormIntro {
+  color: #5f5f5f;
+}
+.Footer nav a {
+  text-decoration: none;
+  color: #5f5f5f;
+  transition: color 0.15s;
+}
+.Footer nav a:hover {
+  color: #000;
+}
+.Footer nav ul {
+  list-style: none;
+  padding: 0;
+}
+.Footer nav ul ul {
+  padding-left: 0.5rem;
+  margin-top: 0.25rem;
+}
+.Footer .Links ul li + li {
+  margin-top: 0.35rem;
+}
+.FooterCtas {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  align-items: flex-start;
+}
+.Copyright {
+  max-width: 90%;
+  display: flex;
+  justify-content: space-between;
+  margin: 0 auto;
+  padding: 2.5rem 0;
+  color: #5f5f5f;
+}
+.LegalLinks ul {
+  display: flex;
+  gap: 1rem;
+}
+.LegalLinks ul li + li::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background: #5f5f5f;
+  display: block;
+}
+.LegalLinks li {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+.SocialMediaLinksFooter {
+  margin-top: 3rem;
+  display: flex;
+  justify-content: flex-end;
+}
+.FooterNewsletterForm {
+  margin-top: 1rem;
+}
+.FooterNewsletterForm form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.FooterNewsletterForm input {
+  font-size: 14px;
+  padding: 0.5rem 1.5rem;
+}
+.FooterNewsletterForm button {
+  align-self: flex-end;
+  width: auto;
+  height: auto;
+}
+.ComplianceLogoLink {
+  display: block;
+  align-self: flex-end;
+  justify-self: flex-end;
+  margin-top: 1rem;
+}
+.ComplianceLogo {
+  width: 130px;
+  height: auto;
+}
+.FooterLogo {
+  width: 100%;
+  height: auto;
+  padding: 2.5rem;
+  display: block;
+}
+.ExploreAiSummary {
+  margin-top: 2rem;
+}
+.ExploreAiSummaryList {
+  display: flex;
+  list-style: none;
+  gap: 1rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+}
+.ExploreAiSummaryList a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7f7f7f;
+}
+.ExploreAiSummaryList a:hover {
+  color: #000;
+}
+.ExploreAiSummaryList svg {
+  width: 19px;
+  height: 19px;
+}
+/* SocialList */
+.SocialList ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.SocialList ul li a {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7f7f7f;
+}
+.SocialList ul li a:hover {
+  color: #000;
+}
+.SocialList svg {
+  width: 19px;
+  height: 19px;
+}
+@media (max-width: 1000px) {
+  .Grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 650px) {
+  .Links {
+    grid-template-columns: 1fr 1fr;
+  }
+  .LinksSolutions {
+    grid-column: span 2;
+  }
+  .LinksSolutionsList {
+    column-count: 2;
+  }
+  .SocialMediaLinksFooter {
+    justify-content: center;
+  }
+}
+@media (max-width: 400px) {
+  .LinksSolutionsList {
+    column-count: 1;
+  }
+}
+@media (max-width: 600px) {
+  .Copyright {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+@media (max-width: 500px) {
+  .LegalLinks ul {
+    flex-direction: column;
+    row-gap: 0.5rem;
+  }
+  .LegalLinks ul li + li::before {
+    display: none;
+  }
+}

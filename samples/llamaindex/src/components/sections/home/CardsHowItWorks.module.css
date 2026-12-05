@@ -1,0 +1,179 @@
+.Grid {
+  grid-column: content;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 5rem;
+}
+.Intro :global(.CallToActionContent) {
+  align-items: flex-start;
+  text-align: left;
+}
+.CardsCarousel {
+  overflow: hidden;
+  grid-column: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: auto auto;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#f5f5f5, #f5f5f5) padding-box,
+    linear-gradient(160deg, #37d7fa, #4b72fe 40%, #ff8df2 68%, #ff8705) border-box;
+  padding-bottom: 1rem;
+}
+.CardsCarousel > div {
+  grid-column: 1;
+  grid-row: 1;
+}
+.CardsCarouselBackground {
+  position: absolute;
+  left: 10%;
+  width: 1000px;
+  height: auto;
+  top: -50%;
+  border-radius: 12px;
+}
+.CardsCarouselButtons {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 3;
+}
+.CardsCarouselButtons::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background: currentColor;
+}
+.CardsCarouselButton {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #7f7f7f;
+  transition: color 0.25s;
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+}
+.CardsCarouselButton:global(.active),
+.CardsCarouselButton:hover {
+  color: #000;
+}
+.CardsCarouselSep {
+  color: #7f7f7f;
+}
+.CardsCarouselCardIcon {
+  display: none;
+}
+.CardsCarouselCard {
+  border-radius: 12px;
+  padding: 3rem 1.5rem 1.5rem;
+  display: flex;
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+  border: 1px solid transparent;
+  flex-direction: column;
+}
+.CardsCarouselCard:global(.active) {
+  opacity: 1;
+}
+.CardsCarouselCardContent {
+  color: #5f5f5f;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+.OcrEngine {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: center;
+  margin-top: 1rem;
+  margin-bottom: -2.5rem;
+  width: 100%;
+  height: auto;
+  max-width: 500px;
+  transform: translateZ(0);
+}
+.Card {
+  position: relative;
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+.CardText {
+  color: #5f5f5f;
+  margin-top: 0.5rem;
+  text-wrap: balance;
+}
+.CardBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100% !important;
+  border-radius: 12px;
+}
+.CardContent {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.CardImage {
+  margin-top: 1.5rem;
+  align-self: center;
+  max-width: 100%;
+  height: auto;
+}
+@media (min-width: 900px) {
+  .Grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .CardsCarousel {
+    grid-column: span 3;
+    grid-template-rows: 1fr;
+  }
+  .CardsCarouselCardContent {
+    max-width: 375px;
+  }
+  .CardsCarouselCardTitle {
+    max-width: 15ch;
+  }
+  .CardsCarouselCard {
+    justify-content: center;
+  }
+  .OcrEngine {
+    grid-row: 1;
+    justify-self: flex-end;
+    max-width: 400px;
+  }
+}
+@media (min-width: 1200px) and (max-width: 1400px) {
+  .CardsCarouselCardContent {
+    max-width: 300px;
+  }
+}
+@media (min-width: 1200px) {
+  .CardsCarouselCard {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 523px;
+  }
+  .CardsCarouselCardIcon {
+    display: block;
+  }
+  .OcrEngine {
+    justify-self: center;
+    align-self: center;
+  }
+}
+@media (min-width: 1400px) {
+  .OcrEngine {
+    max-width: 500px;
+  }
+}

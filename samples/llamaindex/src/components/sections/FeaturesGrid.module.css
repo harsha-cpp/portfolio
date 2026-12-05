@@ -1,0 +1,70 @@
+.Grid {
+  grid-column: full;
+  display: grid;
+  border-top: 1px rgba(0, 0, 0, 0.08) solid;
+}
+.FeatureContentTextTitle {
+  font-weight: 400;
+}
+.Feature {
+  display: flex;
+  gap: 3rem;
+  justify-content: space-between;
+  padding: 3rem;
+  border-bottom: 1px rgba(0, 0, 0, 0.08) solid;
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+}
+.Feature + .Feature {
+  border-left: 1px rgba(0, 0, 0, 0.08) solid;
+}
+.FeatureContent,
+.FeatureContentText {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.FeatureLabel {
+  color: #7f7f7f;
+}
+.FeatureText {
+  margin-top: 1.5rem;
+  color: #5f5f5f;
+}
+.FeatureText > * + * {
+  margin-top: 1rem;
+}
+.FeatureNoIcon .FeatureText {
+  margin-top: 0.5rem;
+}
+.Feature:has(.FeatureImage) .FeatureContentGrid {
+  display: flex;
+  gap: 2rem;
+  flex-direction: column;
+}
+.FeatureImage {
+  order: -1;
+}
+@container (min-width: 300px) {
+  .Feature:has(.FeatureImage) .FeatureContentGrid {
+    flex-direction: row;
+  }
+  .FeatureImage {
+    order: initial;
+  }
+}
+@media (min-width: 500px) {
+  .Grid,
+  .GridTwoColumns {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .GridThreeColumns {
+    grid-template-columns: 1fr;
+  }
+}
+@media (min-width: 800px) {
+  .Grid:not(.GridTwoColumns) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

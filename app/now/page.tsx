@@ -41,11 +41,11 @@ const sections = [
 
 export default function NowPage() {
   return (
-    <main className="min-h-[calc(100vh-4rem)] py-16 md:py-24">
-      <div className="container px-4 md:px-6 mx-auto">
+    <div className="min-h-[calc(100vh-4rem)] py-16 md:py-24">
+      <div className="container-page">
           <div className="max-w-3xl">
           <header className="mb-12 md:mb-16">
-            <h1 className="font-funnel-display text-5xl md:text-7xl font-bold tracking-tight text-foreground mb-4">
+            <h1 className="font-pixel text-5xl md:text-7xl font-bold tracking-tight text-foreground mb-4">
               Now
             </h1>
             <p className="text-sm text-muted-foreground tracking-wide">
@@ -84,7 +84,7 @@ export default function NowPage() {
                 key={section.title}
                 className="border-l-2 border-primary/70 pl-6 md:pl-8"
               >
-                <h2 className="font-funnel-display text-xl md:text-2xl font-semibold text-foreground mb-3 tracking-tight">
+                <h2 className="font-pixel text-xl md:text-2xl font-semibold text-foreground mb-3 tracking-tight">
                   {section.title}
                 </h2>
                 <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
@@ -112,6 +112,6 @@ export default function NowPage() {
           </footer>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

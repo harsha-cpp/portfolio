@@ -20,14 +20,14 @@ export default function UsesPage() {
   const totalItems = usesData.reduce((sum, s) => sum + s.items.length, 0)
 
   return (
-    <main className="min-h-screen">
-      <header className="container px-4 md:px-6 mx-auto pt-20 md:pt-28 pb-16 md:pb-24">
+    <div className="min-h-screen">
+      <header className="container-page pt-20 md:pt-28 pb-16 md:pb-24">
         <div className="max-w-3xl">
           <div className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-muted-foreground mb-8">
             <span className="h-px w-8 bg-border" />
-            <span className="font-space-grotesk">Vol. 01 - Workspace</span>
+            <span className="font-mono">Vol. 01 - Workspace</span>
           </div>
-          <h1 className="font-funnel-display text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-foreground leading-[0.95]">
+          <h1 className="font-pixel text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-foreground leading-[0.95]">
             Workspace
           </h1>
           <p className="mt-8 text-lg md:text-xl text-muted-foreground leading-relaxed max-w-2xl">
@@ -37,19 +37,19 @@ export default function UsesPage() {
           </p>
           <div className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-4 text-sm text-muted-foreground border-t border-border pt-8">
             <div className="flex items-baseline gap-3">
-              <span className="font-funnel-display text-2xl text-primary tabular-nums">
-                {usesData.length.toString().padStart(2, "0")}
+              <span className="font-pixel text-2xl text-primary tabular-nums">
+                {usesData.length}
               </span>
               <span className="uppercase tracking-wider text-xs">Sections</span>
             </div>
             <div className="flex items-baseline gap-3">
-              <span className="font-funnel-display text-2xl text-primary tabular-nums">
-                {totalItems.toString().padStart(2, "0")}
+              <span className="font-pixel text-2xl text-primary tabular-nums">
+                {totalItems}
               </span>
               <span className="uppercase tracking-wider text-xs">Items</span>
             </div>
             <div className="flex items-baseline gap-3">
-              <span className="font-funnel-display text-2xl text-foreground tabular-nums">
+              <span className="font-pixel text-2xl text-foreground tabular-nums">
                 {new Date().toLocaleDateString("en-US", {
                   month: "short",
                   year: "numeric",
@@ -61,49 +61,33 @@ export default function UsesPage() {
         </div>
       </header>
 
-      <div className="container px-4 md:px-6 mx-auto">
+      <div className="container-page">
         {usesData.map((section) => (
           <section
             key={section.number}
-            className="relative border-t border-border py-20 md:py-28"
+            className="relative border-t border-border py-14 md:py-16"
             aria-labelledby={`section-${section.number}`}
           >
-            <span
-              aria-hidden
-              className="pointer-events-none select-none absolute -top-6 md:-top-10 right-0 md:right-4 font-funnel-display font-bold text-[8rem] md:text-[14rem] leading-none text-primary/[0.07] tracking-tighter"
-            >
-              {section.number}
-            </span>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 relative">
-              <div className="lg:col-span-4 lg:sticky lg:top-20 lg:self-start">
-                <div className="flex items-center gap-4 mb-6">
-                  <span className="font-funnel-display text-5xl md:text-6xl font-bold text-primary tabular-nums leading-none">
-                    {section.number}
-                  </span>
-                  <span className="h-px flex-1 bg-border max-w-[60px]" />
-                </div>
+            <div className="relative">
+              <div className="mb-8">
                 <h2
                   id={`section-${section.number}`}
-                  className="font-funnel-display text-3xl md:text-4xl font-semibold text-foreground tracking-tight leading-tight"
+                  className="font-pixel text-3xl md:text-4xl font-semibold text-foreground tracking-tight leading-tight"
                 >
                   {section.title}
                 </h2>
                 <p className="mt-4 text-base text-muted-foreground leading-relaxed">
                   {section.subtitle}
                 </p>
-                <div className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-muted-foreground/80">
-                  <span className="font-space-grotesk tabular-nums">
-                    {section.items.length.toString().padStart(2, "0")} entries
+                <div className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-muted-foreground/80">
+                  <span className="font-mono tabular-nums">
+                    {section.items.length} entries
                   </span>
                 </div>
               </div>
 
-              <ol className="lg:col-span-8 divide-y divide-border border-y border-border">
-                {section.items.map((item, itemIdx) => {
-                  const itemNumber = `${section.number}.${(itemIdx + 1)
-                    .toString()
-                    .padStart(2, "0")}`
+              <ul className="divide-y divide-border border-y border-border">
+                {section.items.map((item) => {
                   const Wrapper: React.ElementType = item.link ? "a" : "div"
                   const wrapperProps = item.link
                     ? {
@@ -117,17 +101,14 @@ export default function UsesPage() {
                     <li key={item.name} className="group">
                       <Wrapper
                         {...wrapperProps}
-                        className={`block py-7 md:py-8 px-4 md:px-5 -mx-4 md:-mx-5  transition-colors duration-200 ${
+                        className={`block py-5 md:py-6 px-4 md:px-5 -mx-4 md:-mx-5 transition-colors duration-200 ${
                           item.link ? "hover:bg-primary/[0.04]" : ""
                         }`}
                       >
-                        <div className="grid grid-cols-12 gap-4 md:gap-6 items-baseline">
-                          <span className="col-span-12 md:col-span-1 font-space-grotesk text-xs text-muted-foreground/60 tabular-nums tracking-wider">
-                            {itemNumber}
-                          </span>
-                          <div className="col-span-12 md:col-span-11">
+                        <div>
+                          <div>
                             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                              <h3 className="font-funnel-display text-xl md:text-2xl font-medium text-foreground tracking-tight">
+                              <h3 className="font-pixel text-xl md:text-2xl font-medium text-foreground tracking-tight">
                                 {item.name}
                               </h3>
                               {item.link && (
@@ -141,7 +122,7 @@ export default function UsesPage() {
                               {item.description}
                             </p>
                             {item.link && (
-                              <span className="mt-3 inline-block text-xs font-space-grotesk text-muted-foreground/60 tracking-wide">
+                              <span className="mt-3 inline-block text-xs font-mono text-muted-foreground/60 tracking-wide">
                                 <span className="underline decoration-border decoration-1 underline-offset-4 group-hover:decoration-primary/60 transition-colors">
                                   {new URL(item.link).hostname.replace(/^www\./, "")}
                                 </span>
@@ -153,14 +134,14 @@ export default function UsesPage() {
                     </li>
                   )
                 })}
-              </ol>
+              </ul>
             </div>
           </section>
         ))}
       </div>
 
       <section className="border-t border-border py-16 md:py-20">
-        <div className="container px-4 md:px-6 mx-auto">
+        <div className="container-page">
           <div className="flex flex-col lg:flex-row items-center lg:items-start gap-10 lg:gap-16">
             <div className="flex-shrink-0">
               <MonsterFuel />
@@ -168,9 +149,9 @@ export default function UsesPage() {
             <div className="max-w-xl">
               <div className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-muted-foreground mb-4">
                 <span className="h-px w-8 bg-border" />
-                <span className="font-space-grotesk">Off the record</span>
+                <span className="font-mono">Off the record</span>
               </div>
-              <h3 className="font-funnel-display text-3xl md:text-4xl font-semibold text-foreground tracking-tight mb-4">
+              <h3 className="font-pixel text-3xl md:text-4xl font-semibold text-foreground tracking-tight mb-4">
                 Powered by <span className="cursive-text">caffeine</span>
               </h3>
               <p className="text-base text-muted-foreground leading-relaxed">
@@ -184,13 +165,13 @@ export default function UsesPage() {
       </section>
 
       <section className="border-t border-border mt-12">
-        <div className="container px-4 md:px-6 mx-auto py-24 md:py-32">
+        <div className="container-page py-24 md:py-32">
           <div className="max-w-3xl">
             <div className="flex items-center gap-3 text-xs uppercase tracking-[0.2em] text-muted-foreground mb-8">
               <span className="h-px w-8 bg-border" />
-              <span className="font-space-grotesk">Colophon</span>
+              <span className="font-mono">Colophon</span>
             </div>
-            <h2 className="font-funnel-display text-4xl md:text-6xl font-bold tracking-tight text-foreground leading-[1.05]">
+            <h2 className="font-pixel text-4xl md:text-6xl font-bold tracking-tight text-foreground leading-[1.05]">
               Curious about a tool, or have one I should{" "}
               <span className="cursive-text">try?</span>
             </h2>
@@ -213,6 +194,6 @@ export default function UsesPage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   )
 }

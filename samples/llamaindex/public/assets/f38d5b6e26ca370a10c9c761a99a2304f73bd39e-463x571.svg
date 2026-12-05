@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 463 571" height="571" width="463">
+<g clip-path="url(#clip0_99_10401)">
+<rect fill="#F5F5F5" height="571" width="462.667"></rect>
+<g filter="url(#filter0_f_99_10401)">
+<ellipse fill="url(#paint0_linear_99_10401)" transform="rotate(165 548.813 443.414)" ry="499" rx="499" cy="443.414" cx="548.813"></ellipse>
+</g>
+</g>
+<defs>
+<filter color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" height="1777.93" width="1777.94" y="-445.554" x="-340.154" id="filter0_f_99_10401">
+<feFlood result="BackgroundImageFix" flood-opacity="0"></feFlood>
+<feBlend result="shape" in2="BackgroundImageFix" in="SourceGraphic" mode="normal"></feBlend>
+<feGaussianBlur result="effect1_foregroundBlur_99_10401" stdDeviation="194.922"></feGaussianBlur>
+</filter>
+<linearGradient gradientUnits="userSpaceOnUse" y2="999.922" x2="292.146" y1="-98.9778" x1="259.132" id="paint0_linear_99_10401">
+<stop stop-color="#96E7F9"></stop>
+<stop stop-color="#92AEFF" offset="0.3"></stop>
+<stop stop-color="#FFBFF8" offset="0.6"></stop>
+<stop stop-color="#FF8705" offset="1"></stop>
+</linearGradient>
+<clipPath id="clip0_99_10401">
+<rect fill="white" height="571" width="462.667"></rect>
+</clipPath>
+</defs>
+</svg>

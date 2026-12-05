@@ -1,0 +1,91 @@
+.PreFooter {
+  position: relative;
+  overflow: hidden;
+}
+.Grid {
+  grid-column: content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+.PreFooterHeader {
+  max-width: 15ch;
+  text-wrap: balance;
+}
+.PreFooterContent {
+  max-width: 445px;
+  justify-self: flex-end;
+}
+.GridContent {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  row-gap: 2rem;
+  grid-column: 1;
+  grid-row: 1;
+  z-index: 2;
+  width: 100%;
+}
+.PreFooterButtons {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  padding: 0;
+  margin: 2rem 0 0;
+  flex-wrap: wrap;
+}
+.PreFooterText {
+  text-wrap: balance;
+}
+.Lottie {
+  width: 100%;
+  aspect-ratio: 1000 / 548;
+  max-width: 1000px;
+  grid-row: 1;
+  grid-column: 1;
+  justify-self: center;
+  margin-bottom: -5px;
+}
+@media (min-width: 900px) {
+  .Grid {
+    padding-top: 5rem;
+  }
+}
+@media (min-width: 1500px) {
+  .Grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding-top: 0;
+  }
+}
+@media (max-width: 899px) {
+  .PreFooter {
+    padding: 3rem 0 0;
+  }
+  .PreFooterButtons {
+    justify-content: center;
+  }
+  .Grid {
+    text-align: center;
+    flex-direction: column;
+    row-gap: 2.5rem;
+  }
+  .Lottie {
+    width: 150%;
+  }
+  .GridContent {
+    flex-direction: column;
+  }
+}
+@media (max-width: 450px) {
+  .PreFooterButtons {
+    flex-direction: column;
+  }
+  .PreFooterButton {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}

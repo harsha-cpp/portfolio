@@ -1,0 +1,144 @@
+.Hero {
+  padding: 3rem 0;
+  overflow: hidden;
+}
+.Grid {
+  grid-column: content;
+  column-gap: 3rem;
+  border: 1px #e7e7e7 solid;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.HeroContent {
+  padding: 1rem 1.5rem;
+  position: relative;
+  z-index: 2;
+}
+.HeroText {
+  color: #3f3f3f;
+  margin-top: 2rem;
+  text-wrap: pretty;
+}
+.HeroButtons {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.HeroAnimation {
+  align-self: center;
+  margin: 3rem 0;
+  display: grid;
+}
+.HeroAnimation > * {
+  grid-row: 1;
+  grid-column: 1;
+  justify-self: center;
+}
+.HeroAnimationBG {
+  max-width: 100%;
+  min-width: 810px;
+  height: auto;
+}
+.Video {
+  max-width: 30%;
+  height: auto;
+  align-self: center;
+}
+.Logos {
+  border-top: 1px #e7e7e7 solid;
+}
+.CTAWrapper {
+  display: grid;
+}
+.CTAWrapper > * {
+  grid-column: 1;
+  grid-row: 1;
+}
+.CTAContentWrapper {
+  padding: 1rem;
+  z-index: 2;
+  background: linear-gradient(180deg, #8aeaff, #83a3ff, #fca6f3, #fba647);
+}
+.CTAContent {
+  background: #fff;
+  padding: 2rem;
+  gap: 2.5rem;
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+}
+.CTATitle {
+  text-wrap: balance;
+}
+.CTATitle span {
+  background: linear-gradient(323.35deg, #ff96db 7.34%, #7a79fb 92.66%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.CTAText {
+  text-wrap: pretty;
+}
+.CTAButtons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1rem;
+}
+@media (min-width: 600px) {
+  .Video {
+    max-width: 50%;
+  }
+  .HeroAnimationBG {
+    min-width: 1020px;
+  }
+}
+@media (min-width: 901px) {
+  .HeroHeader {
+    max-width: 19ch;
+  }
+  .HeroContent {
+    max-width: 63ch;
+  }
+}
+@media (min-width: 950px) {
+  .CTAContent {
+    align-items: flex-start;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .CTAText {
+    grid-row: span 2;
+  }
+}
+@media (min-width: 1200px) {
+  .HeroAnimation {
+    margin-top: -110px;
+  }
+}
+@media (min-width: 1300px) {
+  .CTAContent {
+    grid-template-columns: 1fr 1fr auto;
+    padding: 4rem;
+    align-items: center;
+  }
+  .CTAText {
+    grid-row: span 1;
+  }
+}
+@media (min-width: 1400px) and (max-width: 1800px) {
+  .HeroAnimationBG {
+    width: 100vw;
+    height: 738px;
+  }
+}
+@media (min-width: 1450px) {
+  .CTAContent {
+    padding: 5rem;
+  }
+}

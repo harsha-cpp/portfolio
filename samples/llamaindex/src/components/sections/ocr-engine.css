@@ -1,0 +1,43 @@
+/* Global styles for the isometric OCR engine SVG (class names live inside the SVG markup). */
+.ocr-engine-step {
+  color: #e1e1e1;
+  transition:
+    color 0.35s ease-out,
+    transform 0.35s ease-out;
+}
+.ocr-engine-step-main {
+  transition: transform 0.35s ease-out;
+}
+.ocr-engine-step.active {
+  color: #000;
+}
+.ocr-engine-step.active .ocr-engine-step-shadow .ocr-engine-step-shadow-stroke {
+  fill: url(#paint0_linear_31_151);
+  stroke: url(#paint0_linear_31_151);
+}
+.ocr-engine-step.active .ocr-engine-step-shadow-plane {
+  fill: url(#paint0_linear_31_151);
+}
+.ocr-engine-step-inner-anim {
+  opacity: 0;
+  transition: opacity 0.35s ease-out;
+}
+.ocr-engine-step.active .ocr-engine-step-inner-anim {
+  opacity: 1;
+}
+.ocr-engine-step-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#ocr-engine-step2 {
+  transform: translateY(65px);
+}
+#ocr-engine-step3 {
+  transform: translateY(130px);
+}
+@supports (-webkit-appearance: none) and (stroke-color: transparent) {
+  .ocr-engine foreignObject {
+    display: none;
+  }
+}

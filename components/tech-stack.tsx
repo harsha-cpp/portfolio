@@ -1,23 +1,8 @@
 "use client"
 
 /* eslint-disable @next/next/no-img-element */
-import { useState, useEffect } from "react"
-import dynamic from "next/dynamic"
-import type { Activity } from "react-github-calendar"
 import { projects } from "@/lib/data"
-
-// The calendar's loading animation reads browser motion preferences on first render.
-const GitHubCalendar = dynamic(
-  () => import("react-github-calendar").then((mod) => mod.GitHubCalendar),
-  {
-    ssr: false,
-    loading: () => (
-      <div role="status" className="min-h-[170px] flex items-center text-sm text-muted-foreground">
-        Loading GitHub contributions…
-      </div>
-    ),
-  }
-)
+import SectionHeading from "@/components/home/section-heading"
 
 const CDN = "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons"
 
@@ -36,6 +21,17 @@ type Category = {
 
 const categories: Category[] = [
   {
+    label: "Client",
+    items: [
+      { name: "React", icon: `${CDN}/react/react-original.svg`, aliases: ["React Native", "Next.js", "Expo"] },
+      { name: "Next.js", icon: `${CDN}/nextjs/nextjs-original.svg`, invert: true, aliases: ["NextJS", "Next"] },
+      { name: "TypeScript", icon: `${CDN}/typescript/typescript-original.svg`, aliases: ["TS"] },
+      { name: "JavaScript", icon: `${CDN}/javascript/javascript-original.svg`, aliases: ["JS"] },
+      { name: "Tailwind", icon: `${CDN}/tailwindcss/tailwindcss-original.svg`, aliases: ["TailwindCSS", "Tailwind CSS"] },
+      { name: "Framer Motion", icon: `${CDN}/motion/motion-original.svg`, invert: true },
+    ],
+  },
+  {
     label: "API & Server",
     items: [
       { name: "Python", icon: `${CDN}/python/python-original.svg` },
@@ -47,17 +43,6 @@ const categories: Category[] = [
       { name: "Express", icon: `${CDN}/express/express-original.svg`, invert: true, aliases: ["Express.js", "ExpressJS"] },
       { name: "Elysia", icon: `${CDN}/bun/bun-original.svg` },
       { name: "Swift", icon: `${CDN}/swift/swift-original.svg` },
-    ],
-  },
-  {
-    label: "Client",
-    items: [
-      { name: "React", icon: `${CDN}/react/react-original.svg`, aliases: ["React Native", "Next.js", "Expo"] },
-      { name: "Next.js", icon: `${CDN}/nextjs/nextjs-original.svg`, invert: true, aliases: ["NextJS", "Next"] },
-      { name: "TypeScript", icon: `${CDN}/typescript/typescript-original.svg`, aliases: ["TS"] },
-      { name: "JavaScript", icon: `${CDN}/javascript/javascript-original.svg`, aliases: ["JS"] },
-      { name: "Tailwind", icon: `${CDN}/tailwindcss/tailwindcss-original.svg`, aliases: ["TailwindCSS", "Tailwind CSS"] },
-      { name: "Framer Motion", icon: `${CDN}/motion/motion-original.svg`, invert: true },
     ],
   },
   {
@@ -106,33 +91,6 @@ const categories: Category[] = [
   },
 ]
 
-const goldTheme = {
-  dark: ["#161820", "#0d3630", "#145e50", "#1e8a78", "#2db8a0"],
-}
-
-function boostLevels(data: Activity[]): Activity[] {
-  const counts = data.map((d) => d.count).filter((c) => c > 0)
-  if (counts.length === 0) return data
-
-  counts.sort((a, b) => a - b)
-  const p25 = counts[Math.floor(counts.length * 0.25)]
-  const p50 = counts[Math.floor(counts.length * 0.50)]
-  const p75 = counts[Math.floor(counts.length * 0.75)]
-
-  return data.map((d): Activity => {
-    if (d.count === 0) return { ...d, level: 0 }
-    if (d.count <= p25) return { ...d, level: 1 }
-    if (d.count <= p50) return { ...d, level: 2 }
-    if (d.count <= p75) return { ...d, level: 3 }
-    return { ...d, level: 4 }
-  })
-}
-
-function formatDate(dateStr: string) {
-  const d = new Date(dateStr + "T00:00:00")
-  return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
-}
-
 function countProjects(tech: Tech) {
   const names = new Set([tech.name, ...(tech.aliases ?? [])].map((name) => name.toLowerCase()))
   return projects.filter((project) => {
@@ -144,133 +102,59 @@ function countProjects(tech: Tech) {
   }).length
 }
 
-function TechCard({ tech }: { tech: Tech }) {
+function TechChip({ tech }: { tech: Tech }) {
   const count = countProjects(tech)
   return (
-    <a
-      href={count > 0 ? "/projects" : undefined}
-      className="group flex items-center justify-between gap-3 px-3.5 py-3 bg-card border border-border/40 hover:border-border transition-colors duration-200"
+    <li
+      title={count > 0 ? `Used in ${count} project${count > 1 ? "s" : ""}` : undefined}
+      className="inline-flex items-center gap-1.5 text-[14px] leading-6 text-foreground/90"
     >
-      <div className="flex flex-col min-w-0">
-        <span className="text-sm text-foreground truncate">{tech.name}</span>
-        {count > 0 && (
-          <span className="text-[10px] text-muted-foreground/60 mt-0.5 tracking-wide">
-            {count} project{count > 1 ? "s" : ""}
-          </span>
-        )}
-      </div>
       {tech.icon ? (
         <img
           src={tech.icon}
           alt=""
           aria-hidden="true"
           draggable={false}
-          className={`h-5 w-5 object-contain flex-shrink-0 ${tech.invert ? "icon-invert opacity-80" : ""}`}
+          className={`h-4 w-4 shrink-0 object-contain ${tech.invert ? "icon-invert opacity-80" : ""}`}
         />
       ) : (
-        <span aria-hidden="true" className="text-[10px] text-primary/70 font-space-grotesk flex-shrink-0">
+        <span aria-hidden="true" className="flex h-4 min-w-4 items-center justify-center font-mono text-[9px] text-primary">
           {tech.iconLabel}
         </span>
       )}
-    </a>
-  )
-}
-
-function CategoryBlock({ category }: { category: Category }) {
-  return (
-    <div>
-      <h3 className="text-xs uppercase tracking-widest text-muted-foreground/70 mb-4 font-medium">
-        {category.label}
-      </h3>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
-        {category.items.map((tech) => (
-          <TechCard key={tech.name} tech={tech} />
-        ))}
-      </div>
-    </div>
+      {tech.name}
+    </li>
   )
 }
 
 export default function TechStack() {
-  const [top3, setTop3] = useState<Activity[]>([])
-
-  useEffect(() => {
-    fetch("https://github-contributions-api.jogruber.de/v4/harsha-cpp?y=last")
-      .then((r) => r.json())
-      .then((data) => {
-        const sorted = [...(data.contributions as Activity[])]
-          .filter((d) => d.count > 0)
-          .sort((a, b) => b.count - a.count)
-          .slice(0, 3)
-        setTop3(sorted)
-      })
-      .catch(() => {})
-  }, [])
-
   return (
-    <section id="skills" className="py-24">
-      <div className="container px-4 md:px-6 mx-auto">
-        <div className="mb-16">
-          <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl text-white">
-            <span className="cursive-text">stack</span>
-          </h2>
-        </div>
+    <section id="stack" aria-labelledby="stack-title" className="container-page py-16 sm:py-20">
+      <SectionHeading
+        id="stack-title"
+        eyebrow="Stack"
+        title={
+          <>
+            Tools I <span className="serif-accent font-normal">ship with.</span>
+          </>
+        }
+        aside="Interfaces first, with the backend, data and infrastructure to take a product all the way to production."
+      />
 
-        <div className="space-y-12 mb-24 max-w-6xl mx-auto">
-          {categories.map((cat) => (
-            <CategoryBlock key={cat.label} category={cat} />
-          ))}
-        </div>
-
-        <div className="flex flex-col items-center w-full">
-          <p className="text-xs text-muted-foreground/40 mb-6 tracking-[0.25em] uppercase font-medium">
-            GitHub Contributions
-          </p>
-          <div className="w-full overflow-x-auto flex justify-center">
-            <GitHubCalendar
-              username="harsha-cpp"
-              colorScheme="dark"
-              theme={goldTheme}
-              blockSize={14}
-              blockMargin={4}
-              fontSize={13}
-              transformData={boostLevels}
-            />
+      <dl className="divide-y divide-border border-y border-border">
+        {categories.map((cat) => (
+          <div key={cat.label} className="grid gap-2 py-4 sm:grid-cols-[132px_minmax(0,1fr)] sm:gap-6">
+            <dt className="eyebrow sm:pt-1">{cat.label}</dt>
+            <dd>
+              <ul className="flex flex-wrap gap-x-5 gap-y-1.5">
+                {cat.items.map((tech) => (
+                  <TechChip key={tech.name} tech={tech} />
+                ))}
+              </ul>
+            </dd>
           </div>
-
-          {top3.length > 0 && (
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              {top3.map((day, i) => (
-                <div
-                  key={day.date}
-                  className="flex items-center gap-2 px-3 py-1.5 border border-border/40 bg-card"
-                >
-                  {/* rank badge */}
-                  <span className="text-[10px] font-medium text-primary font-space-grotesk tracking-widest">
-                    #{i + 1}
-                  </span>
-                  {/* arrow pointing up toward graph */}
-                  <svg
-                    className="text-primary flex-shrink-0 -rotate-90"
-                    width="10"
-                    height="10"
-                    viewBox="0 0 10 10"
-                    fill="none"
-                  >
-                    <path d="M5 1L9 9H1L5 1Z" fill="currentColor" />
-                  </svg>
-                  <span className="text-xs text-foreground/80 font-space-grotesk">
-                    {formatDate(day.date)}
-                  </span>
-                  <span className="text-xs text-primary font-medium font-space-grotesk">
-                    {day.count} commits
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
+        ))}
+      </dl>
     </section>
   )
 }

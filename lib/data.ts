@@ -5,7 +5,7 @@
 export const SITE = {
   name: "Harsha Tummalapalli",
   title: "Software Development Engineer",
-  url: "https://harsha16x.in",
+  url: "https://harsha16x.dev",
   github: "https://github.com/harsha-cpp",
   linkedin: "https://www.linkedin.com/in/sri-harsha-tummalapalli/",
   email: "sriharshatummalapalli@gmail.com",
@@ -13,6 +13,12 @@ export const SITE = {
   location: "Hyderabad, India",
   phone: "+91 8328663371",
   cal: "harshatummalapalli",
+} as const
+
+export const FEATURES = {
+  messages: false,
+  resume: false,
+  guestbook: false,
 } as const
 
 // ── Projects ────────────────────────────────────────────────
@@ -751,20 +757,23 @@ export const changelog: ChangelogEntry[] = [
 // ── Navigation ──────────────────────────────────────────────
 
 export const NAV_ITEMS = [
-  { name: "Home", href: "/" },
+  { name: "Interfaces", href: "/#interfaces" },
   { name: "Experience", href: "/#experience" },
-  { name: "Stack", href: "/#skills" },
-  { name: "Projects", href: "/#projects" },
-  { name: "Contact Me", href: "/#contact" },
+  { name: "Activity", href: "/#activity" },
+  { name: "Work", href: "/#work" },
+  { name: "Stack", href: "/#stack" },
+  { name: "Contact", href: "/#contact" },
 ] as const
 
-export const SPECIAL_PAGES = [
+const ALL_SPECIAL_PAGES = [
   { name: "Workspace", href: "/uses", description: "Tools, gear, and software I use daily" },
   { name: "Now", href: "/now", description: "What I'm currently working on" },
   { name: "Guestbook", href: "/guestbook", description: "Leave a message" },
   { name: "Colophon", href: "/colophon", description: "How this site was built" },
   { name: "Changelog", href: "/changelog", description: "Version history of this site" },
 ] as const
+
+export const SPECIAL_PAGES = ALL_SPECIAL_PAGES.filter((page) => FEATURES.guestbook || page.href !== "/guestbook")
 
 // ── Uses Page Data ──────────────────────────────────────────
 
@@ -963,23 +972,32 @@ export const colophon = {
     { name: "Cal.com", role: "Scheduling", detail: "Embedded calendar for booking calls" },
   ],
   fonts: [
-    { name: "Lexend", role: "Body text", detail: "Designed for improved reading proficiency. Variable weight, clean geometry." },
-    { name: "Funnel Display", role: "Hero name", detail: "Display font for the primary heading. Bold, distinctive presence." },
-    { name: "Space Grotesk", role: "Section headings", detail: "Geometric sans-serif for 'Tech Stack' and accent headings." },
+    { name: "Pixelify Sans", role: "Headings", detail: "Pixel display face for the name, section titles and the clock." },
+    { name: "Geist", role: "Body text", detail: "Neutral, highly legible sans for long-form reading." },
+    { name: "Geist Mono", role: "Labels", detail: "Monospace for eyebrows, tags, handles and buttons." },
   ],
   colors: [
-    { name: "Background", value: "hsl(220 8% 4%)", swatch: "#0a0b0d", detail: "Near-black with a cool blue-gray tint" },
-    { name: "Primary / Teal", value: "hsl(172 50% 45%)", swatch: "#2db8a0", detail: "Cool teal accent - buttons, links, emphasis" },
-    { name: "Foreground", value: "hsl(0 0% 93%)", swatch: "#ededed", detail: "Off-white text for comfortable reading" },
-    { name: "Muted", value: "hsl(220 3% 48%)", swatch: "#787a7d", detail: "Secondary text, descriptions, metadata" },
-    { name: "Card", value: "hsl(220 6% 8%)", swatch: "#131416", detail: "Elevated surface for cards and dialogs" },
-    { name: "Border", value: "hsl(220 5% 14%)", swatch: "#222326", detail: "Subtle separation, low-contrast borders" },
+    { name: "Background", value: "hsl(43 33% 94%)", swatch: "#f3f0e8", detail: "Warm paper tone in light mode" },
+    { name: "Primary / Vermilion", value: "hsl(9 70% 46%)", swatch: "#c7432a", detail: "Accent for links, buttons and live pixels" },
+    { name: "Foreground", value: "hsl(40 8% 8%)", swatch: "#161513", detail: "Near-black ink for text" },
+    { name: "Muted", value: "hsl(38 6% 40%)", swatch: "#6c6760", detail: "Secondary text, descriptions, metadata" },
+    { name: "Card", value: "hsl(45 45% 98%)", swatch: "#fcfbf7", detail: "Raised surface for cards and dialogs" },
+    { name: "Border", value: "hsl(40 18% 82%)", swatch: "#d9d3c7", detail: "Hairlines between rails and rows" },
   ],
   philosophy: [
-    "Dark-only. No light mode toggle - the design was conceived in darkness and lives there.",
+    "One column to read, two rails to play. The pixel animations live at the edges and never compete with content.",
     "Content over chrome. Every animation earns its milliseconds. No motion for motion's sake.",
     "Hardcoded content. No CMS, no database for portfolio content. Data lives in TypeScript files with full type safety.",
     "Performance is a feature. Zero layout shift. Minimal JavaScript. Server-rendered where possible.",
     "The site is the resume. Every detail - from font choice to error handling - demonstrates engineering taste.",
   ],
 }
+
+export const SOCIALS = [
+  { name: "GitHub", handle: "@harsha-cpp", href: SITE.github },
+  { name: "LinkedIn", handle: "/sri-harsha-tummalapalli", href: SITE.linkedin },
+  { name: "X", handle: SITE.twitter, href: `https://x.com/${SITE.twitter.replace("@", "")}` },
+  { name: "Instagram", handle: "@hars5ha", href: "https://www.instagram.com/hars5ha/" },
+  { name: "CodeChef", handle: "harsha_tummala", href: "https://www.codechef.com/users/harsha_tummala" },
+  { name: "Email", handle: SITE.email, href: `mailto:${SITE.email}` },
+]

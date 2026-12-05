@@ -24,7 +24,7 @@ export default function ProjectGallery({
   function navigation() {
     return (
       <div className="flex items-center gap-2 flex-shrink-0">
-        <span className="mr-2 text-xs text-muted-foreground font-space-grotesk tabular-nums" aria-live="polite">
+        <span className="mr-2 text-xs text-muted-foreground font-mono tabular-nums" aria-live="polite">
           {counter}
         </span>
         <button type="button" onClick={() => step(-1)} aria-label="Previous screenshot" className="h-11 w-11 inline-flex items-center justify-center border border-border hover:border-primary/60 hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
@@ -42,7 +42,7 @@ export default function ProjectGallery({
       <Dialog open={expanded} onOpenChange={setExpanded}>
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] items-start gap-6 lg:gap-8">
           <div className="min-w-0 lg:py-3">
-            <h2 id="project-gallery-heading" className="font-funnel-display text-[1.3125rem] md:text-[1.625rem] font-semibold text-foreground tracking-tight">
+            <h2 id="project-gallery-heading" className="font-pixel text-[1.3125rem] md:text-[1.625rem] font-semibold text-foreground tracking-tight">
               Project gallery
             </h2>
             <div className="mt-5" aria-live="polite">

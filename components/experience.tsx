@@ -7,18 +7,20 @@ import { ExternalLink, ChevronDown } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
 import { experiences, type Experience as ExperienceEntry } from "@/lib/data"
+import SectionHeading from "@/components/home/section-heading"
 
 function ExperienceCard({ experience, index }: { experience: ExperienceEntry; index: number }) {
   const [open, setOpen] = useState(false)
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, delay: index * 0.08 }}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: index * 0.06 }}
       className="timeline-item"
     >
-      <Card className="relative overflow-hidden border border-border/50 transition-all duration-300 hover:border-border hover:shadow-lg">
+      <Card className="relative overflow-hidden border border-border shadow-none transition-all duration-300 hover:border-foreground/20 hover:shadow-[var(--shadow-card)]">
         <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-primary via-primary/40 to-transparent" />
 
         {/* ── Always-visible header ── */}
@@ -31,12 +33,12 @@ function ExperienceCard({ experience, index }: { experience: ExperienceEntry; in
           <CardContent className="p-5 md:p-6">
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
               <div className="flex-1 min-w-0">
-                <h3 className="text-lg font-bold text-foreground">{experience.title}</h3>
+                <h3 className="font-pixel text-xl font-semibold tracking-tight text-foreground">{experience.title}</h3>
                 <p className="text-muted-foreground text-sm">{experience.company}</p>
               </div>
 
               <div className="flex sm:flex-col sm:items-end items-center gap-2 sm:gap-1 flex-shrink-0">
-                <Badge variant="outline" className="border-border/60 text-muted-foreground text-xs">
+                <Badge variant="outline" className="rounded-full border-border font-mono text-xs font-normal text-muted-foreground">
                   {experience.period}
                 </Badge>
                 <span className="text-xs text-muted-foreground/70">{experience.location}</span>
@@ -47,7 +49,7 @@ function ExperienceCard({ experience, index }: { experience: ExperienceEntry; in
               {experience.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="px-2 py-0.5 text-xs font-medium bg-secondary/60 border border-border/40 text-muted-foreground"
+                  className="rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground"
                 >
                   {tag}
                 </span>
@@ -81,7 +83,7 @@ function ExperienceCard({ experience, index }: { experience: ExperienceEntry; in
                 <ul className="space-y-2">
                   {experience.achievements.map((achievement, i) => (
                     <li key={i} className="flex items-start">
-                      <span className="mr-2 mt-2 h-1 w-1 bg-primary/50 flex-shrink-0" />
+                      <span className="mr-2.5 mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-primary" />
                       <span className="text-sm text-muted-foreground">{achievement}</span>
                     </li>
                   ))}
@@ -94,7 +96,7 @@ function ExperienceCard({ experience, index }: { experience: ExperienceEntry; in
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-2 px-3 py-2 text-xs font-medium text-muted-foreground hover:text-primary transition-colors duration-200 hover:bg-primary/5 group"
+                      className="group inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-2 text-xs font-medium text-muted-foreground transition-colors duration-200 hover:border-foreground/30 hover:text-foreground"
                     >
                       <ExternalLink className="h-3.5 w-3.5 group-hover:scale-110 transition-transform duration-200" />
                       Visit Website
@@ -112,16 +114,21 @@ function ExperienceCard({ experience, index }: { experience: ExperienceEntry; in
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-20">
-      <div className="container px-4 md:px-6 mx-auto">
-        <div className="space-y-12">
-          <div className="space-y-4 text-left">
-            <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl md:text-5xl text-white">
-              <span className="cursive-text">experience</span>
-            </h2>
-          </div>
+    <section id="experience" aria-labelledby="experience-title" className="py-16 sm:py-20">
+      <div className="container-page">
+        <div>
+          <SectionHeading
+            id="experience-title"
+            eyebrow="Experience"
+            title={
+              <>
+                Where I&apos;ve <span className="serif-accent font-normal">worked.</span>
+              </>
+            }
+            aside="Tap a role to see what I shipped there."
+          />
 
-          <div className="space-y-4 mt-12">
+          <div className="space-y-4">
             {experiences.map((experience, index) => (
               <ExperienceCard key={index} experience={experience} index={index} />
             ))}

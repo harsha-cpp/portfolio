@@ -18,8 +18,8 @@ export default function ProjectsPage() {
   const rest = projects.filter((p) => !p.featured)
 
   return (
-    <main className="min-h-screen pb-20">
-      <div className="container max-w-[1280px] px-4 md:px-6 mx-auto">
+    <div className="min-h-screen pb-20">
+      <div className="container-page">
 
         {/* back */}
         <div className="pt-7 pb-5">
@@ -34,7 +34,7 @@ export default function ProjectsPage() {
 
         {/* header */}
         <header className="py-7 md:py-8 border-b border-border/60">
-          <h1 className="font-funnel-display text-[2.625rem] md:text-[4rem] font-bold tracking-tight text-foreground leading-[1.05]">
+          <h1 className="font-pixel text-[2.625rem] md:text-[4rem] font-bold tracking-tight text-foreground leading-[1.05]">
             Projects
           </h1>
           <p className="mt-4 text-base text-muted-foreground max-w-xl">
@@ -49,7 +49,7 @@ export default function ProjectsPage() {
           </h2>
           <div className="flex flex-col gap-3">
             {featured.map((project) => (
-              <div key={project.slug} className="group relative flex items-center min-h-[64px] px-4 py-3.5 bg-background border border-border/50 hover:border-border transition-colors duration-200 overflow-hidden">
+              <div key={project.slug} className="group relative flex items-center min-h-[64px] rounded-xl overflow-hidden px-4 py-3.5 bg-background border border-border/50 hover:border-border transition-colors duration-200 overflow-hidden">
                 {/* accent bar */}
                 <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-primary via-primary/40 to-transparent" />
 
@@ -65,7 +65,7 @@ export default function ProjectsPage() {
 
                 {/* right: stack + links */}
                 <div className="flex items-center gap-3 flex-shrink-0">
-                  <span className="hidden sm:inline-flex px-2.5 py-1 text-xs font-medium bg-secondary/60 border border-border/40 text-muted-foreground">
+                  <span className="hidden rounded-full border border-border px-3 py-1 font-mono text-[11px] text-muted-foreground sm:inline-flex">
                     {project.tags[0]}
                   </span>
                   {project.codeLink && (
@@ -106,7 +106,7 @@ export default function ProjectsPage() {
           </h2>
           <div className="flex flex-col gap-3">
             {rest.map((project) => (
-              <div key={project.slug} className="group relative flex items-center min-h-[64px] px-5 py-4 bg-background border border-border/40 hover:border-border/70 transition-colors duration-200 overflow-hidden">
+              <div key={project.slug} className="group relative flex items-center min-h-[64px] rounded-xl overflow-hidden px-5 py-4 bg-background border border-border/40 hover:border-border/70 transition-colors duration-200 overflow-hidden">
                 <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-primary/40 via-primary/20 to-transparent" />
 
                 <div className="flex-1 min-w-0 pr-4">
@@ -123,7 +123,7 @@ export default function ProjectsPage() {
                     {project.tags.slice(0, 2).map((tag) => (
                       <span
                         key={tag}
-                        className="px-2 py-0.5 text-xs bg-secondary/40 border border-border/30 text-muted-foreground/70"
+                        className="rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground"
                       >
                         {tag}
                       </span>
@@ -158,6 +158,6 @@ export default function ProjectsPage() {
         </section>
 
       </div>
-    </main>
+    </div>
   )
 }

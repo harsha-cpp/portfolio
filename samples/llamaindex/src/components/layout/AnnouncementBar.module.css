@@ -1,0 +1,46 @@
+@property --from-color {
+  syntax: "<color>";
+  initial-value: #ff8705;
+  inherits: false;
+}
+@property --to-color {
+  syntax: "<color>";
+  initial-value: #ff8df2;
+  inherits: false;
+}
+.AnnouncementBar {
+  --from-color: #ff8705;
+  --to-color: #ff8df2;
+  font-size: 14px;
+  font-weight: 500;
+  color: #000;
+  padding: 0.75rem;
+  width: 100%;
+  display: flex;
+  gap: 0.5rem;
+  text-decoration: none;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-wrap: balance;
+  z-index: 2;
+  position: relative;
+  background: linear-gradient(270deg, var(--from-color) 25%, var(--to-color) 90%);
+  transition:
+    --from-color 75ms ease-in-out,
+    --to-color 75ms ease-in-out;
+}
+.AnnouncementBar:hover {
+  --from-color: #ff992b;
+  --to-color: #ffabf5;
+}
+@media (min-width: 600px) {
+  .AnnouncementBar::before,
+  .AnnouncementBar::after {
+    content: "";
+    width: 4px;
+    height: 4px;
+    background: currentColor;
+    display: block;
+  }
+}

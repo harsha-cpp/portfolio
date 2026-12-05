@@ -1,0 +1,61 @@
+.GradientCallToAction {
+  border-top: 1px rgba(0, 0, 0, 0.08) solid;
+  overflow: hidden;
+  height: 1300px;
+}
+.GradientCallToActionAccentColor {
+  border-top: 0;
+}
+.GradientCallToActionGrid {
+  grid-column: full;
+  display: grid;
+}
+.GradientCallToActionContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 3rem 7.5rem;
+  position: relative;
+  z-index: 2;
+  grid-column: 1;
+  grid-row: 1;
+  margin-top: 62rem;
+}
+.GradientCallToActionButtons {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.GradientCallToActionLabel {
+  color: #7f7f7f;
+}
+.GradientCallToActionHeader {
+  text-wrap: balance;
+  max-width: 100ch;
+}
+.GradientCallToActionText {
+  margin-top: 1rem;
+  max-width: 70ch;
+  text-wrap: balance;
+}
+@media (max-width: 900px) {
+  .GradientCallToAction {
+    overflow: hidden;
+    height: 900px;
+  }
+  .GradientCallToAction:has(.GradientCallToActionButtons) {
+    height: 1100px;
+  }
+  .GradientCallToActionContent {
+    margin-top: 42rem;
+  }
+}
+@media (max-width: 500px) {
+  .GradientCallToActionButtons {
+    flex-direction: column;
+  }
+}

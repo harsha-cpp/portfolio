@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 57 56" height="56" width="57">
+<path stroke-linecap="round" stroke="black" d="M17.468 44.8C15.9216 44.8 14.668 43.5463 14.668 42V14C14.668 12.4536 15.9216 11.2 17.468 11.2H39.868C41.4144 11.2 42.668 12.4536 42.668 14V42C42.668 43.5463 41.4144 44.8 39.868 44.8"></path>
+<path stroke-linecap="round" stroke="black" d="M11.8664 39.2001C10.32 39.2001 9.06641 38.0857 9.06641 36.7112V19.2889C9.06641 17.9144 10.32 16.8 11.8664 16.8"></path>
+<path stroke-linecap="round" stroke="black" d="M45.4688 39.2001C47.0151 39.2001 48.2688 38.0857 48.2688 36.7112V19.2889C48.2688 17.9144 47.0151 16.8 45.4688 16.8"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M20.2695 22.3999H37.0695"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M20.2695 16.8H37.0695"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M20.2695 28H37.0695"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M20.2695 33.6001H37.0695"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M32.1664 46.9C33.3262 46.9 34.2664 45.9597 34.2664 44.8C34.2664 43.6402 33.3262 42.7 32.1664 42.7C31.0066 42.7 30.0664 43.6402 30.0664 44.8C30.0664 45.9597 31.0066 46.9 32.1664 46.9Z"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M25.1664 46.9C26.3262 46.9 27.2664 45.9597 27.2664 44.8C27.2664 43.6402 26.3262 42.7 25.1664 42.7C24.0066 42.7 23.0664 43.6402 23.0664 44.8C23.0664 45.9597 24.0066 46.9 25.1664 46.9Z"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M32.168 42.7C33.1345 42.7 33.918 41.9164 33.918 40.95C33.918 39.9835 33.1345 39.2 32.168 39.2C31.2015 39.2 30.418 39.9835 30.418 40.95C30.418 41.9164 31.2015 42.7 32.168 42.7Z"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M25.168 42.7C26.1345 42.7 26.918 41.9164 26.918 40.95C26.918 39.9835 26.1345 39.2 25.168 39.2C24.2015 39.2 23.418 39.9835 23.418 40.95C23.418 41.9164 24.2015 42.7 25.168 42.7Z"></path>
+</svg>

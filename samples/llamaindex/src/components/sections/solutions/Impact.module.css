@@ -1,0 +1,26 @@
+.Grid {
+  grid-column: content;
+  display: grid;
+  align-items: center;
+}
+.ImpactImage {
+  width: 100%;
+  height: auto;
+  max-width: 808px;
+}
+.TagTitle {
+  max-width: 19ch;
+  text-wrap: balance;
+}
+@media (max-width: 899px) {
+  .Grid {
+    margin-top: 5rem;
+    text-align: center;
+    justify-items: center;
+  }
+}
+@media (min-width: 900px) {
+  .Grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}

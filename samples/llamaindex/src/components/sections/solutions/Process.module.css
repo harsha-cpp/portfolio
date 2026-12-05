@@ -1,0 +1,79 @@
+.Process {
+  padding: 6rem 0;
+  position: relative;
+  overflow: hidden;
+}
+.Process :global(.CallToAction) :global(.CallToActionLabel) {
+  color: var(--page-accent-text-color);
+  opacity: 0.4;
+}
+.Background {
+  width: calc(100% - 4rem);
+  height: calc(100% - 4rem);
+  transform-origin: center center;
+  background: var(--page-accent-color);
+  position: absolute;
+  top: 2rem;
+  left: 2rem;
+  border-radius: 12px;
+  transition: transform 0.35s ease-out;
+}
+.Grid {
+  grid-column: full;
+  display: flex;
+  flex-direction: column;
+  gap: 6rem;
+  position: relative;
+}
+.Intro {
+  border-top: 0;
+  padding: 0;
+  color: var(--page-accent-text-color);
+  max-width: 800px;
+  margin: 0 auto;
+  width: 100%;
+}
+.Cards {
+  display: grid;
+  grid-template-columns: repeat(4, 354px);
+  justify-content: center;
+  gap: 1.25rem;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.Cards::-webkit-scrollbar {
+  display: none;
+}
+.Card {
+  background: #fff;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+.CardIllustration {
+  justify-self: center;
+  align-self: center;
+}
+.CardContent {
+  padding: 2.5rem;
+}
+.CardButtons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+.CardLabel {
+  color: #7f7f7f;
+  margin-bottom: 1rem;
+}
+@media (max-width: 1550px) {
+  .Cards {
+    justify-content: flex-start;
+    overflow: auto;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+}

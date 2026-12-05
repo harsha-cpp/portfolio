@@ -1,0 +1,66 @@
+.LogosSection {
+  position: relative;
+}
+.Grid {
+  grid-column: full;
+  border-top: 1px rgba(0, 0, 0, 0.08) solid;
+  border-bottom: 1px rgba(0, 0, 0, 0.08) solid;
+  padding: 2rem 0;
+}
+.Title {
+  grid-column: content;
+  color: #7f7f7f;
+  padding: 6.25rem 0;
+  justify-self: center;
+  text-align: center;
+}
+.Logos {
+  --gap: 7.5rem;
+  --duration: 120s;
+  --scroll-start: 0;
+  --scroll-end: calc(-100% - var(--gap));
+}
+.LogosWrapper {
+  display: flex;
+  overflow: hidden;
+  user-select: none;
+  gap: var(--gap);
+  mask-image: linear-gradient(var(--mask-direction, to right), hsl(0 0% 0% / 0), hsl(0 0% 0% / 1) 10%, hsl(0 0% 0% / 1) 90%, hsl(0 0% 0% / 0));
+}
+.LogosWrapper + .LogosWrapper {
+  margin-top: 1rem;
+}
+.LogosGroup {
+  color: #000;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--gap);
+  min-width: 100%;
+  animation: scroll-x var(--duration) linear infinite;
+}
+.LogosGroup.LogosToRight {
+  animation: scroll-x-right var(--duration) linear infinite;
+}
+.Logo {
+  max-width: 9em;
+  max-height: 1.75em;
+  width: auto;
+}
+@keyframes scroll-x {
+  0% {
+    transform: translate(var(--scroll-start));
+  }
+  to {
+    transform: translate(var(--scroll-end));
+  }
+}
+@keyframes scroll-x-right {
+  to {
+    transform: translate(var(--scroll-start));
+  }
+  0% {
+    transform: translate(var(--scroll-end));
+  }
+}

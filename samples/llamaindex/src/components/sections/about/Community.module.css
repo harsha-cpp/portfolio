@@ -1,0 +1,67 @@
+.CommunityGrid {
+  --spacing: clamp(3rem, 5vw, 5rem);
+  grid-column: content;
+  border: 1px #e7e7e7 solid;
+  display: flex;
+  max-width: 1900px;
+  margin: var(--spacing) auto;
+  width: 100%;
+  flex-direction: column;
+}
+.CommunityText {
+  flex-grow: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-wrap: balance;
+  padding: 5rem 1rem;
+  text-align: center;
+}
+.CommunityGitHub,
+.CommunityDiscord {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--spacing) var(--spacing) 3rem var(--spacing);
+  gap: 2rem;
+  flex-grow: 1;
+  justify-content: center;
+}
+.CommunityGitHub {
+  border-bottom: 1px #e7e7e7 solid;
+}
+.CommunityDiscord {
+  border-top: 1px #e7e7e7 solid;
+}
+@media (min-width: 800px) {
+  .CommunityGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .CommunityText {
+    grid-column: span 2;
+  }
+  .CommunityGitHub {
+    border-bottom: 0;
+    border-top: 1px #e7e7e7 solid;
+    border-right: 1px #e7e7e7 solid;
+  }
+  .CommunityGitHub,
+  .CommunityDiscord {
+    grid-row: 2;
+  }
+}
+@media (min-width: 1200px) {
+  .CommunityGrid {
+    display: flex;
+    flex-direction: row;
+  }
+  .CommunityGitHub,
+  .CommunityDiscord {
+    border-top: 0;
+    aspect-ratio: 1;
+  }
+  .CommunityDiscord {
+    border-left: 1px #e7e7e7 solid;
+  }
+}

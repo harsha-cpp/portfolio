@@ -9,13 +9,13 @@ export const metadata: Metadata = {
 
 export default function ChangelogPage() {
   return (
-    <main className="min-h-screen py-20 md:py-28">
-        <div className="container px-4 md:px-6 mx-auto max-w-4xl">
+    <div className="min-h-screen py-20 md:py-28">
+        <div className="container-page">
         <header className="mb-20 md:mb-24">
-          <p className="text-xs uppercase tracking-[0.2em] text-[hsl(172_50%_45%)] mb-4">
+          <p className="text-xs uppercase tracking-[0.2em] text-[hsl(var(--primary))] mb-4">
             / Changelog
           </p>
-          <h1 className="text-4xl md:text-6xl font-medium tracking-tight text-foreground mb-6">
+          <h1 className="font-pixel text-4xl md:text-6xl font-semibold tracking-tight text-foreground mb-6">
             Changelog
           </h1>
           <p className="text-base md:text-lg text-muted-foreground leading-relaxed max-w-2xl">
@@ -26,7 +26,7 @@ export default function ChangelogPage() {
         <div className="relative">
           <div
             aria-hidden="true"
-            className="absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-[hsl(172_50%_45%)] via-[hsl(172_50%_45%/0.5)] to-[hsl(172_50%_45%/0.1)]"
+            className="absolute left-[7px] top-2 bottom-2 w-px bg-gradient-to-b from-[hsl(var(--primary))] via-[color-mix(in_srgb,hsl(var(--primary))_50%,transparent)] to-[color-mix(in_srgb,hsl(var(--primary))_10%,transparent)]"
           />
 
           <ol className="space-y-16 md:space-y-20">
@@ -38,21 +38,21 @@ export default function ChangelogPage() {
                     aria-hidden="true"
                     className={`absolute left-0 top-2 w-[15px] h-[15px] rounded-full border-2 ${
                       isLatest
-                        ? "bg-[hsl(172_50%_45%)] border-[hsl(172_50%_45%)] shadow-[0_0_0_6px_hsl(172_50%_45%/0.15),0_0_20px_hsl(172_50%_45%/0.4)]"
-                        : "bg-background border-[hsl(172_50%_45%/0.6)]"
+                        ? "bg-[hsl(var(--primary))] border-[hsl(var(--primary))] shadow-[0_0_0_6px_color-mix(in_srgb,hsl(var(--primary))_15%,transparent),0_0_20px_color-mix(in_srgb,hsl(var(--primary))_40%,transparent)]"
+                        : "bg-background border-[color-mix(in_srgb,hsl(var(--primary))_60%,transparent)]"
                     }`}
                   />
 
                   <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2 mb-5">
-                    <span className="text-2xl md:text-3xl font-medium tracking-tight text-[hsl(172_50%_45%)] tabular-nums">
+                    <span className="text-2xl md:text-3xl font-medium tracking-tight text-[hsl(var(--primary))] tabular-nums">
                       {entry.version}
                     </span>
                     <span className="text-sm text-muted-foreground tabular-nums">
                       {entry.date}
                     </span>
                     {isLatest && (
-                      <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] font-medium text-[hsl(172_50%_45%)] px-2.5 py-1 rounded-full border border-[hsl(172_50%_45%/0.4)] bg-[hsl(172_50%_45%/0.08)]">
-                        <span className="w-1 h-1 rounded-full bg-[hsl(172_50%_45%)] animate-pulse" />
+                      <span className="inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] font-medium text-[hsl(var(--primary))] px-2.5 py-1 rounded-full border border-[color-mix(in_srgb,hsl(var(--primary))_40%,transparent)] bg-[color-mix(in_srgb,hsl(var(--primary))_8%,transparent)]">
+                        <span className="w-1 h-1 rounded-full bg-[hsl(var(--primary))] animate-pulse" />
                         Latest
                       </span>
                     )}
@@ -66,7 +66,7 @@ export default function ChangelogPage() {
                       >
                         <span
                           aria-hidden="true"
-                          className="mt-2.5 flex-shrink-0 w-1 h-1 rounded-full bg-[hsl(172_50%_45%/0.7)]"
+                          className="mt-2.5 flex-shrink-0 w-1 h-1 rounded-full bg-[color-mix(in_srgb,hsl(var(--primary))_70%,transparent)]"
                         />
                         <span>{change}</span>
                       </li>
@@ -80,7 +80,7 @@ export default function ChangelogPage() {
           <div className="relative pl-10 md:pl-14 mt-16">
             <span
               aria-hidden="true"
-              className="absolute left-[3px] top-2 w-[9px] h-[9px] rounded-full bg-[hsl(220_5%_14%)] border border-[hsl(172_50%_45%/0.3)]"
+              className="absolute left-[3px] top-2 w-[9px] h-[9px] rounded-full bg-muted border border-[color-mix(in_srgb,hsl(var(--primary))_30%,transparent)]"
             />
             <p className="text-sm text-muted-foreground italic">
               The beginning. More to come.
@@ -95,7 +95,7 @@ export default function ChangelogPage() {
             Source lives on{" "}
             <a
               href="https://github.com/harsha-cpp"
-              className="text-[hsl(172_50%_45%)] hover:text-[hsl(172_40%_58%)] underline decoration-[hsl(172_50%_45%/0.3)] underline-offset-4 transition-colors"
+              className="text-[hsl(var(--primary))] hover:text-[hsl(var(--primary))] underline decoration-[color-mix(in_srgb,hsl(var(--primary))_30%,transparent)] underline-offset-4 transition-colors"
             >
               GitHub
             </a>
@@ -103,6 +103,6 @@ export default function ChangelogPage() {
           </p>
         </div>
       </div>
-    </main>
+    </div>
   )
 }

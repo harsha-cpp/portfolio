@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 26" height="26" width="24">
+<path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" stroke="currentColor" d="M8 5.12305C12.1421 5.12305 15.5 4.22762 15.5 3.12305C15.5 2.01848 12.1421 1.12305 8 1.12305C3.85786 1.12305 0.5 2.01848 0.5 3.12305C0.5 4.22762 3.85786 5.12305 8 5.12305Z"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" stroke="currentColor" d="M15.5 3.12305V6.12305C15.5 7.22805 12.143 8.12305 8 8.12305C3.858 8.12305 0.5 7.22805 0.5 6.12305V3.12305"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" stroke="currentColor" d="M15.5 6.12305V9.12305C15.5 10.228 12.143 11.123 8 11.123C3.858 11.123 0.5 10.228 0.5 9.12305V6.12305"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" stroke="currentColor" d="M16 18.123C20.1421 18.123 23.5 17.2276 23.5 16.123C23.5 15.0185 20.1421 14.123 16 14.123C11.8579 14.123 8.5 15.0185 8.5 16.123C8.5 17.2276 11.8579 18.123 16 18.123Z"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" stroke="currentColor" d="M23.5 16.123V19.123C23.5 20.228 20.143 21.123 16 21.123C11.858 21.123 8.5 20.228 8.5 19.123V16.123"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" stroke="currentColor" d="M23.5 19.123V22.123C23.5 23.228 20.143 24.123 16 24.123C11.858 24.123 8.5 23.228 8.5 22.123V19.123"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" stroke="currentColor" d="M15.5 9.12305V12.123C15.5 13.228 12.143 14.123 8 14.123C3.858 14.123 0.5 13.228 0.5 12.123V9.12305"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" stroke="currentColor" d="M0.5 12.123V15.123C0.5 16.228 3.858 17.123 8 17.123H8.5"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" stroke="currentColor" d="M0.5 15.123V18.123C0.5 19.228 3.858 20.123 8 20.123H8.5"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke-miterlimit="10" stroke="currentColor" d="M15.5 12.123V14.123"></path>
+</svg>

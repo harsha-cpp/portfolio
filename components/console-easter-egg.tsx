@@ -16,12 +16,12 @@ export default function ConsoleEasterEgg() {
 
     console.log(
       "%c" + asciiArt,
-      "color: #2db8a0; font-family: monospace; font-size: 12px;"
+      "color: #d9472b; font-family: monospace; font-size: 12px;"
     )
 
     console.log(
       "%cHey, fellow developer! 👋",
-      "color: #2db8a0; font-size: 14px; font-weight: bold; font-family: monospace;"
+      "color: #d9472b; font-size: 14px; font-weight: bold; font-family: monospace;"
     )
 
     console.log(
@@ -38,13 +38,13 @@ export default function ConsoleEasterEgg() {
 
     console.log(
       "%c  profile()  - who I am\n  skills()   - what I work with\n  hire()     - let's talk",
-      "color: #2db8a0; font-family: monospace; font-size: 12px;"
+      "color: #d9472b; font-family: monospace; font-size: 12px;"
     )
 
     ;(window as any).profile = () => {
       console.log(
         "%c── Profile ──────────────────────────────",
-        "color: #2db8a0; font-family: monospace;"
+        "color: #d9472b; font-family: monospace;"
       )
       console.log(
         "%c  Name     : Harsha Tummalapalli\n  Title    : Software Development Engineer\n  Location : Hyderabad, India\n  Role     : AI Engineer @ TOPO AI",
@@ -59,11 +59,11 @@ export default function ConsoleEasterEgg() {
     ;(window as any).skills = () => {
       console.log(
         "%c── Skills ───────────────────────────────",
-        "color: #2db8a0; font-family: monospace;"
+        "color: #d9472b; font-family: monospace;"
       )
       console.table([
         { Category: "Languages",   Technologies: "Go, TypeScript, Python, Rust" },
-        { Category: "Frontend",    Technologies: "Next.js, React, Tailwind CSS, Framer Motion" },
+        { Category: "Interfaces",  Technologies: "Next.js, React, Tailwind CSS, Framer Motion" },
         { Category: "Backend",     Technologies: "Go (Chi/Gin/Elysia), Node.js, Express" },
         { Category: "Databases",   Technologies: "PostgreSQL, Redis, pgvector, SQLite" },
         { Category: "Cloud",       Technologies: "Azure, Vercel, AWS SES, S3" },
@@ -75,7 +75,7 @@ export default function ConsoleEasterEgg() {
     ;(window as any).hire = () => {
       console.log(
         "%c── Let's Talk ───────────────────────────",
-        "color: #2db8a0; font-family: monospace;"
+        "color: #d9472b; font-family: monospace;"
       )
       console.log(
         "%c  Email  : sriharshatummalapalli@gmail.com\n  Cal    : cal.com/harshatummalapalli\n  Twitter: @harsha_cpp",

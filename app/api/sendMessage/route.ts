@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { SESClient, SendEmailCommand } from '@aws-sdk/client-ses'
+import { FEATURES } from '@/lib/data'
 
 // Remove dynamic export that's incompatible with static export
 // export const dynamic = 'force-dynamic'
@@ -66,6 +67,9 @@ function getClientInfo(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  if (!FEATURES.messages) {
+    return NextResponse.json({ error: 'Messages are disabled' }, { status: 503 })
+  }
   try {
     // AWS SES BACKEND LOGIC - ENABLED FOR SANDBOX MODE
     // Check if AWS credentials are configured

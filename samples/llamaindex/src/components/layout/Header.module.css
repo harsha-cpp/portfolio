@@ -1,0 +1,495 @@
+.Header {
+  margin: 1rem 2.5rem;
+  border: 1px #e7e7e7 solid;
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 100;
+  border-bottom: 0;
+  margin-bottom: 0;
+  transition: margin 0.15s ease-in-out;
+}
+.HeaderScrolled {
+  margin-top: 0;
+  margin-right: 0;
+  margin-left: 0;
+}
+.HeaderGrid {
+  background: #fff;
+  display: flex;
+  position: relative;
+  z-index: 1000;
+  transform: translate(0);
+  border-bottom: 1px #e7e7e7 solid;
+  justify-content: space-between;
+  min-height: 51px;
+}
+.Logo {
+  padding: 0 1rem;
+  display: flex;
+  align-items: center;
+  color: #000;
+}
+.QuickLinks {
+  border-left: 1px #e7e7e7 solid;
+  padding: 0.5rem;
+}
+.QuickLinks ul {
+  display: flex;
+  list-style: none;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  white-space: nowrap;
+}
+.QuickLinksIcon {
+  color: #000;
+  display: flex;
+  transition: opacity 75ms ease-out;
+}
+.QuickLinksIcon:hover {
+  opacity: 0.7;
+}
+.Links {
+  width: 100%;
+  border-left: 1px #e7e7e7 solid;
+}
+.LinksList {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+  height: 100%;
+  margin: 0;
+  padding: 0 0 0 40px;
+}
+.LinksTopLevel {
+  appearance: none;
+  padding: 0;
+  margin: 0;
+  text-decoration: none;
+  border: 0;
+  background: transparent;
+  color: #000;
+  font-size: 0.875rem;
+  font-family: inherit;
+  height: 100%;
+  display: inline-flex;
+  align-items: center;
+  gap: 1em;
+  cursor: pointer;
+}
+.LinksTopLevelChevron {
+  width: 8px;
+  height: 8px;
+  transition: transform 75ms ease-in-out;
+}
+.LinksList li:has(.Dropdown):hover .LinksTopLevelChevron,
+.LinksList li:has(.Dropdown):focus-within .LinksTopLevelChevron {
+  transform: rotate(180deg);
+}
+.LinksList li:hover .Dropdown,
+.LinksList li:focus-within .Dropdown {
+  opacity: 1;
+  pointer-events: initial;
+  transition: opacity 75ms ease-in-out;
+}
+.Dropdown {
+  position: absolute;
+  top: 100%;
+  background: #fff;
+  border: 1px #e7e7e7 solid;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateZ(0);
+}
+.DropdownGrid {
+  display: flex;
+}
+.DropdownPanel {
+  padding: 1.5rem;
+  width: 320px;
+}
+.DropdownPanel + .DropdownPanel:not(.DropdownPanelAd) {
+  border-left: 1px #e7e7e7 solid;
+}
+.DropdownLabel {
+  color: #7f7f7f;
+  margin-bottom: 1.5rem;
+}
+.DropdownLinkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.DropdownLinkList li + li {
+  margin-top: 1rem;
+}
+.DropdownPanelAd {
+  padding: 0.5rem 0.5rem 0.5rem 2rem;
+  min-height: 304px;
+}
+.DropdownPanelAdImage {
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  text-decoration: none;
+}
+.DropdownPanelAdImage:has(img) {
+  display: grid;
+}
+.DropdownPanelAdImage:has(img) > * {
+  grid-column: 1;
+  grid-row: 1;
+}
+.DropdownPanelAdTitle {
+  color: #fff;
+  padding: 1rem;
+}
+@property --ad-from {
+  syntax: "<color>";
+  initial-value: #51dbf7;
+  inherits: false;
+}
+@property --ad-to {
+  syntax: "<color>";
+  initial-value: #f7a8ea;
+  inherits: false;
+}
+.DropdownPanelAdResources {
+  --ad-from: #51dbf7;
+  --ad-to: #f7a8ea;
+  background: linear-gradient(221.53deg, var(--ad-from) 0%, var(--ad-to) 100%);
+  transition:
+    --ad-from 0.15s ease-in-out,
+    --ad-to 0.15s ease-in-out;
+}
+.DropdownPanelAdResources:hover {
+  --ad-from: #83a3ff;
+  --ad-to: #fca6f3;
+}
+@property --careers-from {
+  syntax: "<color>";
+  initial-value: #ff8705;
+  inherits: false;
+}
+@property --careers-to {
+  syntax: "<color>";
+  initial-value: #ff8df2;
+  inherits: false;
+}
+.DropdownPanelAdCareers {
+  --careers-from: #ff8705;
+  --careers-to: #ff8df2;
+  background: linear-gradient(221.53deg, var(--careers-from) 0%, var(--careers-to) 100%);
+  transition:
+    --careers-from 0.15s ease-in-out,
+    --careers-to 0.15s ease-in-out;
+}
+.DropdownPanelAdCareers:hover {
+  --careers-from: #ff9a2c;
+  --careers-to: #ff5eed;
+}
+.DropdownPanelAdImageElement {
+  display: none;
+}
+.DropdownProductBody {
+  display: grid;
+  width: 100%;
+  height: 215px;
+}
+.DropdownProductBodyIcon {
+  justify-self: center;
+  align-self: center;
+  grid-column: 1;
+  grid-row: 1;
+}
+.DropdownProductBodyLinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  grid-column: 1;
+  grid-row: 1;
+  align-self: flex-end;
+}
+.DropdownProductBodyLink {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #000;
+  font-weight: 500;
+  text-decoration: none;
+  border-top: 1px #e7e7e7 solid;
+  padding: 0.5rem 0;
+  background: #fff;
+  transition:
+    color 75ms,
+    background 75ms;
+}
+.DropdownProductBodyLink:hover {
+  background: #f5f5f5;
+}
+.DropdownProductBodyLink span {
+  transition: transform 75ms ease-in-out;
+}
+.DropdownProductBodyLink:hover span {
+  transform: translate(10px);
+}
+.DropdownProductBodyLinkChevron {
+  width: 8px;
+  height: 8px;
+  rotate: -90deg;
+  margin-right: 5px;
+}
+.DropdownProductTitle {
+  font-weight: 500;
+  color: #000;
+}
+.DropdownProductDescription {
+  color: #7f7f7f;
+  max-width: 20ch;
+  text-wrap: pretty;
+}
+.DropdownProductHeader {
+  display: flex;
+  gap: 3rem;
+  text-decoration: none;
+  width: 100%;
+  justify-content: space-between;
+}
+.DropdownProductHeaderLink {
+  text-decoration: none;
+}
+
+/* Dropdown link (icon + title + description) */
+.DropdownLink {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+  text-decoration: none;
+}
+.DropdownLink:hover .Icon {
+  background: #000;
+  color: #fff;
+}
+.Icon {
+  width: 48px;
+  height: 48px;
+  border: 1px #e7e7e7 solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #000;
+  transition:
+    color 75ms,
+    background 75ms;
+  flex-shrink: 0;
+}
+.Content {
+  display: flex;
+  flex-direction: column;
+}
+.Title {
+  color: #000;
+  font-weight: 500;
+}
+.Description {
+  color: #7f7f7f;
+}
+
+/* Hamburger + mobile nav */
+.HamburgerButton {
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  border-left: 1px #e7e7e7 solid;
+  background-color: transparent;
+  display: none;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+}
+.HamburgerButton path {
+  transition:
+    opacity 75ms ease-out,
+    transform 75ms ease-in-out;
+  transform-origin: center center;
+}
+.MobileNavTriggerActive :global(.HamburgerButtonBar1) {
+  transform: translate(-5px, 7px) rotate(45deg);
+}
+.MobileNavTriggerActive :global(.HamburgerButtonBar2) {
+  opacity: 0;
+}
+.MobileNavTriggerActive :global(.HamburgerButtonBar3) {
+  transform: translate(-5px, -4px) rotate(-45deg);
+}
+.MobileNav {
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  background: #fff;
+  border: 1px #e7e7e7 solid;
+  border-top: 0;
+  height: calc(100vh - 100px);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(-20px);
+  transition:
+    transform 75ms ease-in-out,
+    opacity 75ms ease-in-out;
+  pointer-events: none;
+}
+.MobileNavActive {
+  opacity: 1;
+  transform: translate(0);
+  pointer-events: initial;
+}
+.MobileNavFooterLinks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.MobileNavSocials {
+  margin: 0 0 2rem;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+.MobileNavLinks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+.MobileNavLinkButton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem;
+  border-bottom: 1px #e7e7e7 solid;
+  background: #fff;
+  text-decoration: none;
+  color: #000;
+  font-size: inherit;
+  cursor: pointer;
+  list-style: none;
+}
+.MobileNavLinkChevron {
+  width: 8px;
+  height: 8px;
+}
+.MobileNav footer {
+  padding: 1.25rem;
+  margin-top: auto;
+}
+.MobileNavDetails {
+  background: #f5f5f5;
+}
+.MobileNavDetailsContent {
+  padding: 1.25rem;
+}
+.MobileNavDetailsContent:has(.DropdownPanelAd),
+.MobileNavDetailsContent:has(.DropdownPanelAdImage) {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+.MobileNavDetails[open] .MobileNavLinkChevron {
+  transform: rotate(180deg);
+}
+.MobileNavDetails::details-content {
+  transition:
+    height 0.15s ease,
+    content-visibility 0.15s ease allow-discrete;
+  height: 0;
+  overflow: clip;
+}
+.MobileNavDetails[open]::details-content {
+  height: auto;
+}
+
+@media (max-width: 1400px) {
+  .LinksList {
+    padding-left: 1rem;
+  }
+}
+@media (min-width: 1376px) {
+  .MobileNav {
+    display: none;
+  }
+}
+@media (max-width: 1375px) {
+  .Links {
+    display: none;
+  }
+  .QuickLinks {
+    margin-left: auto;
+  }
+  .HamburgerButton {
+    display: block;
+  }
+  .DropdownPanelAdImageElement {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .DropdownPanelAd {
+    width: 100%;
+    padding: 0;
+  }
+  .DropdownLinkList + .DropdownLabel {
+    margin-top: 2rem;
+  }
+  .DropdownProductBodyLink {
+    background: #f5f5f5;
+  }
+  .DropdownProductDescription {
+    max-width: none;
+  }
+  .DropdownProductBodyLinks {
+    margin-top: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .DropdownProductHeader + .DropdownProductHeader {
+    margin-top: 1.25rem;
+  }
+}
+@media (max-width: 760px) {
+  .QuickLinks {
+    display: none;
+  }
+  .HamburgerButton {
+    margin-left: auto;
+  }
+  .Header {
+    margin: 0;
+    top: 0;
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+}
+@media (min-width: 550px) {
+  .MobileNavDetailsContent:has(.DropdownPanelAdImage) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 761px) and (max-width: 1375px) {
+  .MobileNav {
+    left: -1px;
+    width: calc(100% + 2px);
+  }
+}

@@ -1,0 +1,40 @@
+.StatsSection {
+  border-top: 1px rgba(0, 0, 0, 0.08) solid;
+}
+.StatsContent {
+  grid-column: content;
+  padding: 2rem 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.StatsList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 3rem;
+  width: 100%;
+}
+.StatsLabel {
+  color: #7f7f7f;
+  margin-top: 1.5rem;
+}
+@media (max-width: 700px) {
+  .StatsList {
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+  }
+}
+@media (min-width: 900px) {
+  .StatsList {
+    max-width: 80%;
+  }
+}
+@media (min-width: 1200px) {
+  .StatsList {
+    max-width: 60%;
+  }
+}

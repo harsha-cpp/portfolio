@@ -1,0 +1,497 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme {
+  --font-primary: var(--font-overused), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --color-ink: #000;
+  --color-grey-900: #1f1f1f;
+  --color-grey-700: #3f3f3f;
+  --color-grey-600: #5f5f5f;
+  --color-grey-500: #7f7f7f;
+  --color-grey-200: #e7e7e7;
+  --color-grey-100: #f5f5f5;
+  --color-cyan: #37d7fa;
+  --color-blue: #4b72fe;
+  --color-pink: #ff8df2;
+  --color-orange: #ff8705;
+  --color-violet: #3e18f9;
+  --color-hairline: rgba(0, 0, 0, 0.08);
+
+  --gradient-brand: linear-gradient(139.49deg, #37d7fa 9.62%, #4b72fe 39.56%, #ff8df2 60.52%, #ff8705 84.47%);
+  --gradient-brand-148: linear-gradient(148.35deg, #37d7fa -0.08%, #4b72fe 39.93%, #ff8df2 67.94%, #ff8705 99.94%);
+  --gradient-brand-160: linear-gradient(160deg, #37d7fa, #4b72fe 40%, #ff8df2 68%, #ff8705);
+  --gradient-simpler: linear-gradient(323.35deg, #ff96db 7.34%, #7a79fb 92.66%);
+  --gradient-sky: linear-gradient(180deg, #8aeaff, #83a3ff, #fca6f3, #fba647);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  html {
+    -moz-text-size-adjust: none;
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+  }
+  body,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  p,
+  ul,
+  ol,
+  figure,
+  blockquote,
+  dl,
+  dd {
+    margin: 0;
+  }
+  body {
+    font-family: var(--font-primary);
+    color: #000;
+    background: #fff;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  @supports (interpolate-size: allow-keywords) {
+    [open]::details-content {
+      height: auto;
+    }
+  }
+}
+
+@layer components {
+  /* ---------- Section grid ---------- */
+  .Section {
+    --gap: clamp(1rem, 6vw, 2.5rem);
+    --full: minmax(var(--gap), 1fr);
+    --content: calc(100% - 2 * var(--gap));
+    display: grid;
+    grid-template-columns:
+      [full-start] var(--full)
+      [content-start] var(--content) [content-end]
+      var(--full) [full-end];
+  }
+  .SectionPaddedContent {
+    border-radius: 12px;
+    grid-column: content;
+    margin-top: 5rem;
+  }
+  .SectionVariantWhite {
+    background: #fff;
+  }
+  .SectionVariantDark {
+    background: #1f1f1f;
+    color: #fff;
+  }
+  .SectionVariantTransparent {
+    background: none;
+  }
+  .SectionVariantLight {
+    background: #f5f5f5;
+  }
+  .SectionVariantAccent {
+    background: var(--page-accent-color);
+  }
+  .SectionVariantLight:has(.SectionPaddedContent) {
+    background: #fff;
+  }
+  .SectionVariantLight .SectionPaddedContent {
+    background: #f5f5f5;
+  }
+
+  /* ---------- Typography ---------- */
+  .Text {
+    color: currentColor;
+    scroll-margin-top: 150px;
+  }
+  .TextVariantHeading {
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+  .TextVariantHeadingSizeSpecial {
+    font-size: clamp(3.5rem, 3.0435rem + 2.087vw, 5rem);
+  }
+  .TextVariantHeadingSize1 {
+    font-size: clamp(2.5rem, 2.0435rem + 2.087vw, 4rem);
+  }
+  .TextVariantHeadingSize2 {
+    font-size: clamp(2rem, 1.5435rem + 2.087vw, 3.5rem);
+  }
+  .TextVariantHeadingSize3 {
+    font-size: clamp(1.5rem, 1.0435rem + 2.087vw, 3rem);
+  }
+  .TextVariantHeadingSize4 {
+    font-size: clamp(1.25rem, 0.8696rem + 1.7391vw, 2.5rem);
+  }
+  .TextVariantHeadingSize5 {
+    font-size: 2rem;
+  }
+  .TextVariantHeadingSize6 {
+    font-size: 1.5rem;
+  }
+  .TextVariantHeadingSize7 {
+    font-size: 1.125rem;
+  }
+  .TextVariantParagraphSize1 {
+    font-size: clamp(1.25rem, 1.1739rem + 0.3478vw, 1.5rem);
+  }
+  .TextVariantParagraphSize2 {
+    font-size: clamp(1rem, 0.9239rem + 0.3478vw, 1.25rem);
+  }
+  .TextVariantParagraphSize3 {
+    font-size: clamp(0.875rem, 0.837rem + 0.1739vw, 1rem);
+  }
+  .TextVariantParagraphSize4 {
+    font-size: clamp(0.75rem, 0.712rem + 0.1739vw, 0.875rem);
+  }
+  .TextVariantParagraphSizeBlog {
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+  .TextVariantLabel {
+    display: flex;
+    gap: 0.875rem;
+    align-items: center;
+    font-weight: 500;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  .TextVariantLabelSize1 {
+    font-size: 0.75rem;
+  }
+  .TextLeftSquare::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+  .TextRightSquare::after {
+    content: "";
+    width: 4px;
+    height: 4px;
+    background: currentColor;
+    flex-shrink: 0;
+  }
+  .Text strong {
+    font-weight: 500;
+  }
+  .Text a {
+    color: currentColor;
+  }
+  .Text a:hover {
+    text-decoration: none;
+  }
+  .PortableTextTitleSize1 .TextVariantHeading {
+    font-size: clamp(2.5rem, 2.0435rem + 2.087vw, 4rem) !important;
+  }
+  .PortableTextTitleSize2 .TextVariantHeading {
+    font-size: clamp(2rem, 1.5435rem + 2.087vw, 3.5rem) !important;
+  }
+  .text-gradient {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .text-gradient-simpler {
+    background: var(--gradient-simpler);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .Image {
+    height: auto;
+  }
+  .List {
+    margin: 0;
+    padding: 0;
+  }
+  .InlineCode {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    padding: 2px 4px;
+    background: #f5f5f5;
+    border-radius: 4px;
+  }
+
+  /* ---------- Buttons ---------- */
+  .Button {
+    text-decoration: none;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    line-height: 1rem;
+    display: inline-flex;
+    border: 1px transparent solid;
+    transition: background 75ms;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  button.Button {
+    appearance: none;
+    margin: 0;
+  }
+  .ButtonSizeNormal {
+    padding: 0.75rem 2rem;
+  }
+  .ButtonSizeSmall {
+    padding: 0.5rem 1.5rem;
+  }
+  .ButtonSizeXLarge {
+    padding: 1.5rem 6.5rem;
+  }
+  @media (max-width: 500px) {
+    .ButtonSizeXLarge {
+      padding: 1rem 2rem;
+    }
+  }
+  .ButtonSizeFull {
+    width: 100%;
+    height: 100%;
+    padding: 0.75rem 2rem;
+    justify-content: center;
+  }
+  .ButtonVariantPrimary {
+    border-color: #000;
+    background: #000;
+    color: #f5f5f5;
+  }
+  .ButtonVariantPrimary:hover {
+    border-color: #1f1f1f;
+    background: #1f1f1f;
+  }
+  .ButtonVariantSecondary {
+    border-color: #e7e7e7;
+    color: #000;
+    background: #fff;
+  }
+  .ButtonVariantSecondary:hover {
+    border-color: #e7e7e7;
+    background: #e7e7e7;
+  }
+  .ButtonVariantGradient {
+    background: var(--gradient-brand-148);
+    color: #fff;
+    border: 0;
+    border-radius: 20px;
+    font-weight: 500;
+    transition: background 0.3s;
+    background-size: 100% 100%;
+  }
+  .ButtonVariantGradient:hover {
+    background-size: 140% 140%;
+  }
+
+  /* ---------- Button dropdown (details/summary) ---------- */
+  .ButtonDropdown {
+    position: relative;
+    display: inline-block;
+  }
+  .ButtonDropdownTrigger {
+    cursor: pointer;
+    align-items: center;
+    gap: 0.75em;
+    list-style: none;
+  }
+  .ButtonDropdownChevron {
+    width: 8px;
+    height: 8px;
+    transition: transform 75ms ease-in-out;
+  }
+  .ButtonDropdown[open] .ButtonDropdownChevron {
+    transform: rotate(180deg);
+  }
+  .ButtonDropdownMenu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    z-index: 200;
+    min-width: 100%;
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    background: #fff;
+    border: 1px #e7e7e7 solid;
+  }
+  .ButtonDropdownAlignRight .ButtonDropdownMenu {
+    left: auto;
+    right: 0;
+  }
+  .ButtonDropdownItem {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    text-decoration: none;
+    color: #000;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    background: #fff;
+    transition: background 75ms;
+  }
+  .ButtonDropdownItemIcon {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+  .ButtonDropdownItem:hover {
+    background: #f5f5f5;
+  }
+  .ButtonDropdownMenu li + li .ButtonDropdownItem {
+    border-top: 1px #e7e7e7 solid;
+  }
+  .ButtonDropdown:has(.ButtonSizeFull) {
+    display: block;
+    width: 100%;
+  }
+  .ButtonDropdown:has(.ButtonSizeFull) .ButtonDropdownMenu {
+    top: auto;
+    bottom: calc(100% + 4px);
+  }
+  .ButtonDropdown::details-content,
+  .ButtonDropdown[open]::details-content {
+    height: auto;
+    overflow: visible;
+  }
+
+  /* ---------- Call to action intro block ---------- */
+  .CallToAction {
+    padding: 6.25rem 0;
+    border-top: 1px rgba(0, 0, 0, 0.08) solid;
+    grid-column: full;
+  }
+  .CallToActionGrid {
+    grid-column: content;
+    display: grid;
+  }
+  .CallToActionContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .CallToActionButtons {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .CallToActionLabel {
+    color: #7f7f7f;
+  }
+  .CallToActionHeader {
+    text-wrap: balance;
+    max-width: 110ch;
+  }
+  .CallToActionText {
+    margin-top: 1rem;
+    max-width: 71ch;
+    text-wrap: balance;
+  }
+
+  /* ---------- Switch ---------- */
+  .Switch {
+    margin: 0;
+    list-style: none;
+    display: flex;
+    background: #000;
+    padding: 4px;
+    position: relative;
+  }
+  .SwitchLink {
+    font-weight: 500;
+    color: #fff;
+    padding: 0.5rem 2rem;
+    text-decoration: none;
+    display: block;
+    background: transparent;
+    border: 0;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .SwitchLink:not(.SwitchLinkActive):hover {
+    background: #1f1f1f;
+  }
+  .SwitchLinkActive {
+    background: #fff;
+    color: #000;
+  }
+
+  /* ---------- Form controls ---------- */
+  .hs-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .hs-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .hs-form-field label {
+    font-weight: 500;
+    font-size: 1rem;
+  }
+  .hs-input {
+    width: 100%;
+    border: 1px #e7e7e7 solid;
+    padding: 0.75rem;
+    font-size: 1rem;
+    font-family: var(--font-primary);
+    background: #fff;
+    color: #000;
+    border-radius: 0;
+  }
+  .hs-input::placeholder {
+    color: #757575;
+  }
+  .hs-button {
+    text-decoration: none;
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    line-height: 1rem;
+    display: inline-flex;
+    transition: background 75ms;
+    width: 100%;
+    height: 100%;
+    padding: 0.75rem 2rem;
+    justify-content: center;
+    background: #000;
+    color: #fff;
+    border: 1px #000 solid;
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .hs-button:hover {
+    background: #1f1f1f;
+    border-color: #1f1f1f;
+  }
+}

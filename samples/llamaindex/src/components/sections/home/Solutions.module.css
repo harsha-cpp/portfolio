@@ -1,0 +1,88 @@
+.Grid {
+  grid-column: full;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  border-top: 1px rgba(0, 0, 0, 0.08) solid;
+}
+.Solution {
+  border-right: 1px rgba(0, 0, 0, 0.08) solid;
+  border-bottom: 1px rgba(0, 0, 0, 0.08) solid;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2.5rem;
+}
+.Solution:nth-child(2n) {
+  border-right: 0;
+}
+.SolutionTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.SolutionIcon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px #000 solid;
+}
+.SolutionButton {
+  margin-top: 1rem;
+}
+.SolutionWrapper {
+  max-width: 700px;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  gap: 5rem;
+  width: 100%;
+}
+.SolutionContentWrapper {
+  display: flex;
+  flex-direction: column;
+  row-gap: 2rem;
+}
+.SolutionContent {
+  align-self: flex-end;
+  margin-top: auto;
+}
+.SolutionVideo {
+  width: 100%;
+  height: 100%;
+  max-width: 192px;
+  aspect-ratio: 192 / 285;
+  display: none;
+  order: -1;
+  flex-shrink: 0;
+}
+.Video {
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 1200px) {
+  .Grid {
+    grid-template-columns: 1fr;
+  }
+  .SolutionWrapper {
+    gap: 3rem;
+  }
+}
+@media (min-width: 500px) {
+  .SolutionVideo {
+    display: block;
+    order: 1;
+    width: 30%;
+  }
+}
+@media (min-width: 1201px) {
+  .SolutionTextPositionleft .SolutionVideo {
+    order: -1;
+  }
+  .SolutionVideo {
+    width: 100%;
+  }
+}

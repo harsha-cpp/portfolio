@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
+import { notFound } from "next/navigation"
 import GuestbookForm from "@/components/guestbook-form"
+import { FEATURES } from "@/lib/data"
 
 export const metadata: Metadata = {
   title: "Guestbook - Harsha Tummalapalli",
@@ -14,12 +16,13 @@ export const metadata: Metadata = {
 }
 
 export default function GuestbookPage() {
+  if (!FEATURES.guestbook) notFound()
   return (
-    <main className="min-h-[calc(100vh-4rem)] py-16 md:py-24">
-      <div className="container px-4 md:px-6 mx-auto">
+    <div className="min-h-[calc(100vh-4rem)] py-16 md:py-24">
+      <div className="container-page">
         <div className="max-w-3xl">
           <header className="mb-12 md:mb-16">
-            <h1 className="font-funnel-display text-5xl md:text-7xl font-bold tracking-tight text-foreground mb-4">
+            <h1 className="font-pixel text-5xl md:text-7xl font-bold tracking-tight text-foreground mb-4">
               Guestbook
             </h1>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
@@ -33,6 +36,6 @@ export default function GuestbookPage() {
           <GuestbookForm />
         </div>
       </div>
-    </main>
+    </div>
   )
 }

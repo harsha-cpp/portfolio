@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from "next/server"
+import { FEATURES } from "@/lib/data"
 import { addMessage, getMessages } from "@/lib/guestbook"
 
 export const dynamic = "force-dynamic"
 
+const disabled = () => NextResponse.json({ success: false, error: "Guestbook is disabled" }, { status: 503 })
+
 export async function GET() {
+  if (!FEATURES.guestbook) return disabled()
   try {
     const messages = await getMessages()
     return NextResponse.json({ success: true, messages }, { status: 200 })
@@ -17,6 +21,7 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  if (!FEATURES.guestbook) return disabled()
   try {
     const body = await request.json().catch(() => null)
     if (!body || typeof body !== "object") {

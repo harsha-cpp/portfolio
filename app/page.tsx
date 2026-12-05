@@ -1,26 +1,21 @@
-import Hero from "@/components/hero"
-import MobileOSS from "@/components/mobile-oss"
+import Hero from "@/components/home/hero"
+import Studies from "@/components/home/studies"
+import Activity from "@/components/home/activity"
 import Experience from "@/components/experience"
 import TechStack from "@/components/tech-stack"
 import Projects from "@/components/projects"
 import Contact from "@/components/contact"
-import type { Metadata } from "next"
-
-export const metadata: Metadata = {
-  title: "Harsha Tummalapalli",
-  description:
-    "Harsha Tummalapalli | Full-stack engineer. TypeScript, Go, PostgreSQL, AWS, Azure.",
-}
 
 export default function Home() {
   return (
-    <div className="w-full">
+    <article>
       <Hero />
-      <MobileOSS />
+      <Studies />
       <Experience />
-      <TechStack />
+      <Activity />
       <Projects />
+      <TechStack />
       <Contact />
-    </div>
+    </article>
   )
 }

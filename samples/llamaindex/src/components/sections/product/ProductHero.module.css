@@ -1,0 +1,39 @@
+.Hero {
+  padding: 3rem 0 0;
+}
+.Grid {
+  grid-column: content;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+}
+.HeroHeader {
+  max-width: 26ch;
+}
+.HeroContent {
+  max-width: 49ch;
+  justify-self: flex-end;
+}
+.HeroButtons {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: flex;
+  gap: 1rem;
+}
+.Image {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: auto;
+  max-width: 1350px;
+  justify-self: center;
+}
+@media (max-width: 1000px) {
+  .Grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .HeroContent {
+    max-width: none;
+  }
+}

@@ -8,21 +8,21 @@ export const metadata: Metadata = {
 }
 
 const fontFamilyMap: Record<string, string> = {
-  Lexend: "var(--font-lexend)",
-  "Funnel Display": "var(--font-funnel-display)",
-  "Space Grotesk": "var(--font-space-grotesk)",
+  "Pixelify Sans": "var(--font-pixel)",
+  Geist: "var(--font-sans)",
+  "Geist Mono": "var(--font-mono)",
 }
 
 export default function ColophonPage() {
   return (
-    <main className="container px-4 md:px-6 mx-auto py-16 md:py-24">
+    <div className="container-page py-16 md:py-24">
       <header className="mb-20">
-        <p className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-space-grotesk">
+        <p className="text-xs uppercase tracking-[0.2em] text-primary mb-6 font-mono">
           / Behind the build
         </p>
         <h1
           className="text-5xl md:text-7xl font-bold tracking-tight mb-8"
-          style={{ fontFamily: "var(--font-funnel-display)" }}
+          style={{ fontFamily: "var(--font-pixel)" }}
         >
           Colophon
         </h1>
@@ -34,12 +34,11 @@ export default function ColophonPage() {
 
       <section className="pb-16 mb-16 border-b border-border/30">
         <div className="flex items-baseline gap-4 mb-10">
-          <span className="text-xs text-muted-foreground font-space-grotesk tabular-nums">
+          <span className="text-xs text-muted-foreground font-mono tabular-nums">
             01
           </span>
           <h2
-            className="text-3xl md:text-4xl font-bold tracking-tight"
-            style={{ fontFamily: "var(--font-space-grotesk)" }}
+            className="font-pixel text-3xl md:text-4xl font-semibold tracking-tight"
           >
             Stack
           </h2>
@@ -55,7 +54,7 @@ export default function ColophonPage() {
                 <span className="text-foreground text-lg font-medium">
                   {item.name}
                 </span>
-                <span className="text-[0.65rem] uppercase tracking-[0.18em] text-primary font-space-grotesk mt-1 md:mt-0">
+                <span className="text-[0.65rem] uppercase tracking-[0.18em] text-primary font-mono mt-1 md:mt-0">
                   {item.role}
                 </span>
               </div>
@@ -69,12 +68,11 @@ export default function ColophonPage() {
 
       <section className="pb-16 mb-16 border-b border-border/30">
         <div className="flex items-baseline gap-4 mb-10">
-          <span className="text-xs text-muted-foreground font-space-grotesk tabular-nums">
+          <span className="text-xs text-muted-foreground font-mono tabular-nums">
             02
           </span>
           <h2
-            className="text-3xl md:text-4xl font-bold tracking-tight"
-            style={{ fontFamily: "var(--font-space-grotesk)" }}
+            className="font-pixel text-3xl md:text-4xl font-semibold tracking-tight"
           >
             Typography
           </h2>
@@ -90,7 +88,7 @@ export default function ColophonPage() {
                     <h3 className="text-2xl font-medium text-foreground">
                       {font.name}
                     </h3>
-                    <span className="text-[0.65rem] uppercase tracking-[0.18em] text-primary font-space-grotesk">
+                    <span className="text-[0.65rem] uppercase tracking-[0.18em] text-primary font-mono">
                       {font.role}
                     </span>
                   </div>
@@ -118,12 +116,11 @@ export default function ColophonPage() {
 
       <section className="pb-16 mb-16 border-b border-border/30">
         <div className="flex items-baseline gap-4 mb-10">
-          <span className="text-xs text-muted-foreground font-space-grotesk tabular-nums">
+          <span className="text-xs text-muted-foreground font-mono tabular-nums">
             03
           </span>
           <h2
-            className="text-3xl md:text-4xl font-bold tracking-tight"
-            style={{ fontFamily: "var(--font-space-grotesk)" }}
+            className="font-pixel text-3xl md:text-4xl font-semibold tracking-tight"
           >
             Color Palette
           </h2>
@@ -140,11 +137,11 @@ export default function ColophonPage() {
               <div className="flex-1 min-w-0">
                 <div className="flex items-baseline justify-between gap-3 mb-1">
                   <h3 className="text-foreground font-medium">{color.name}</h3>
-                  <code className="text-xs text-primary font-space-grotesk uppercase tracking-wider">
+                  <code className="text-xs text-primary font-mono uppercase tracking-wider">
                     {color.swatch}
                   </code>
                 </div>
-                <code className="block text-xs text-muted-foreground font-space-grotesk mb-2">
+                <code className="block text-xs text-muted-foreground font-mono mb-2">
                   {color.value}
                 </code>
                 <p className="text-sm text-muted-foreground leading-relaxed">
@@ -158,12 +155,11 @@ export default function ColophonPage() {
 
       <section>
         <div className="flex items-baseline gap-4 mb-10">
-          <span className="text-xs text-muted-foreground font-space-grotesk tabular-nums">
+          <span className="text-xs text-muted-foreground font-mono tabular-nums">
             04
           </span>
           <h2
-            className="text-3xl md:text-4xl font-bold tracking-tight"
-            style={{ fontFamily: "var(--font-space-grotesk)" }}
+            className="font-pixel text-3xl md:text-4xl font-semibold tracking-tight"
           >
             Philosophy
           </h2>
@@ -175,7 +171,7 @@ export default function ColophonPage() {
               key={index}
               className="grid grid-cols-[auto_1fr] gap-6 items-baseline pb-6 border-b border-border/20 last:border-b-0"
             >
-              <span className="text-primary font-space-grotesk text-sm tabular-nums tracking-wider">
+              <span className="text-primary font-mono text-sm tabular-nums tracking-wider">
                 {String(index + 1).padStart(2, "0")}
               </span>
               <p className="text-base md:text-lg text-foreground leading-relaxed">
@@ -187,11 +183,11 @@ export default function ColophonPage() {
       </section>
 
       <footer className="mt-24 pt-10 border-t border-border/30">
-        <p className="text-xs text-muted-foreground font-space-grotesk uppercase tracking-[0.2em]">
+        <p className="text-xs text-muted-foreground font-mono uppercase tracking-[0.2em]">
           Set in Lexend, Funnel Display & Space Grotesk -
           <br className="md:hidden" /> hand-crafted in TypeScript.
         </p>
       </footer>
-    </main>
+    </div>
   )
 }

@@ -33,3 +33,10 @@ package-lock.json
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# cloudflare
+.open-next
+.wrangler
+.dev.vars*
+
+# local screenshots
+/output/

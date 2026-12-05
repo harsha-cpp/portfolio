@@ -56,20 +56,20 @@ export default async function ProjectPage({
       : null
 
   return (
-    <main className="min-h-screen pb-20">
-        <div className="container max-w-[1280px] px-4 md:px-6 mx-auto">
+    <div className="min-h-screen pb-20">
+        <div className="container-page">
         <div className="pt-7 pb-5">
           <Link
-            href="/#projects"
+            href="/#work"
             className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
           >
             <span aria-hidden="true">←</span>
-            <span>Back to Projects</span>
+            <span>Back to Work</span>
           </Link>
         </div>
 
         <header className="py-7 border-b border-border/60">
-          <h1 className="font-funnel-display text-[2.625rem] md:text-[4rem] font-bold tracking-tight text-foreground leading-[1.05]">
+          <h1 className="font-pixel text-[2.625rem] md:text-[4rem] font-bold tracking-tight text-foreground leading-[1.05]">
             {project.title}
           </h1>
           <p className="mt-5 text-lg md:text-[1.3125rem] text-muted-foreground leading-relaxed max-w-3xl">
@@ -169,7 +169,7 @@ export default async function ProjectPage({
 
         {project.overview && (
           <section className="py-7 border-b border-border/30" aria-labelledby="project-overview">
-            <h2 id="project-overview" className="font-funnel-display text-[1.3125rem] md:text-[1.625rem] font-semibold text-foreground tracking-tight mb-3">
+            <h2 id="project-overview" className="font-pixel text-[1.3125rem] md:text-[1.625rem] font-semibold text-foreground tracking-tight mb-3">
               What it is
             </h2>
             <p className="text-base text-muted-foreground leading-relaxed max-w-3xl">
@@ -199,7 +199,7 @@ export default async function ProjectPage({
               />
             </a>
             <figcaption className="order-first md:order-last md:py-4">
-              <h2 className="font-funnel-display text-[1.3125rem] md:text-[1.625rem] font-semibold text-foreground tracking-tight">
+              <h2 className="font-pixel text-[1.3125rem] md:text-[1.625rem] font-semibold text-foreground tracking-tight">
                 Architecture
               </h2>
               <p className="mt-3 text-base text-muted-foreground leading-relaxed">{project.architecture.caption}</p>
@@ -225,11 +225,11 @@ export default async function ProjectPage({
                 <div className="flex items-baseline gap-5 mb-6">
                   <span
                     aria-hidden="true"
-                    className="font-funnel-display text-[3.25rem] md:text-[4rem] font-bold text-primary/15 leading-none select-none"
+                    className="font-pixel text-[3.25rem] md:text-[4rem] font-bold text-primary/15 leading-none select-none"
                   >
                     {section.number}
                   </span>
-                  <h2 className="font-funnel-display text-[1.3125rem] md:text-[1.625rem] font-semibold text-foreground tracking-tight">
+                  <h2 className="font-pixel text-[1.3125rem] md:text-[1.625rem] font-semibold text-foreground tracking-tight">
                     {section.title}
                   </h2>
                 </div>
@@ -264,7 +264,7 @@ export default async function ProjectPage({
                 Next Project
               </div>
               <div className="flex items-baseline justify-between gap-6">
-                <h3 className="font-funnel-display text-[1.625rem] md:text-[2.625rem] font-bold text-foreground group-hover:text-primary transition-colors">
+                <h3 className="font-pixel text-[1.625rem] md:text-[2.625rem] font-bold text-foreground group-hover:text-primary transition-colors">
                   {nextProject.title}
                 </h3>
                 <span
@@ -281,6 +281,6 @@ export default async function ProjectPage({
           </div>
         )}
       </div>
-    </main>
+    </div>
   )
 }

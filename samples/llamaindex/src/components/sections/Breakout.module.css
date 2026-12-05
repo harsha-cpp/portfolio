@@ -1,0 +1,23 @@
+.Breakout {
+  border-top: 1px rgba(0, 0, 0, 0.08) solid;
+  padding: 5rem 0;
+}
+.Grid {
+  grid-column: content;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 1rem;
+  align-items: center;
+}
+.BreakoutHeader {
+  max-width: 21ch;
+  text-wrap: balance;
+}
+.BreakoutContent {
+  max-width: 25rem;
+}
+@media (max-width: 900px) {
+  .Grid {
+    grid-template-columns: 1fr;
+  }
+}

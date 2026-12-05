@@ -1,0 +1,22 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "harsha16x-portfolio",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "harsha16x-portfolio"
+    }
+  ],
+  "routes": [
+    { "pattern": "harsha16x.dev", "custom_domain": true },
+    { "pattern": "www.harsha16x.dev", "custom_domain": true }
+  ],
+  "observability": { "enabled": true }
+}

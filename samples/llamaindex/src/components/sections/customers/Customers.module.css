@@ -1,0 +1,286 @@
+.Grid {
+  grid-column: content;
+  margin-top: 5rem;
+}
+.Hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.HeroHeader {
+  max-width: 20ch;
+  text-wrap: balance;
+}
+.HeroText {
+  max-width: 60ch;
+}
+.CaseStudies {
+  max-width: 1052px;
+  margin: 0 auto;
+  list-style: none;
+  padding: 0;
+}
+.CaseStudies li {
+  padding: 5rem 0;
+}
+.CaseStudies li + li {
+  border-top: 1px #e7e7e7 solid;
+}
+.CaseStudies li[hidden] {
+  display: none;
+}
+
+@property --gradient-color1 {
+  syntax: "<color>";
+  initial-value: #f5f5f5;
+  inherits: false;
+}
+@property --gradient-color2 {
+  syntax: "<color>";
+  initial-value: #f5f5f5;
+  inherits: false;
+}
+@property --gradient-color3 {
+  syntax: "<color>";
+  initial-value: #f5f5f5;
+  inherits: false;
+}
+@property --gradient-color4 {
+  syntax: "<color>";
+  initial-value: #f5f5f5;
+  inherits: false;
+}
+.FeaturedCaseStudies {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: 1rem;
+  margin-top: 5rem;
+  transition: all 0.4s ease-in-out;
+}
+.FeaturedCaseStudies li {
+  --gradient-color1: #f5f5f5;
+  --gradient-color2: #f5f5f5;
+  --gradient-color3: #f5f5f5;
+  --gradient-color4: #f5f5f5;
+  padding: 2.5rem;
+  min-height: 350px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(
+    250.95deg,
+    var(--gradient-color1) 9.4%,
+    var(--gradient-color2) 50.03%,
+    var(--gradient-color3) 90.65%,
+    var(--gradient-color4) 144.81%
+  );
+  transition:
+    --gradient-color1 0.15s ease-in-out,
+    --gradient-color2 0.15s ease-in-out,
+    --gradient-color3 0.15s ease-in-out,
+    --gradient-color4 0.15s ease-in-out;
+}
+.FeaturedCaseStudies li.FeaturedCaseStudyActive {
+  --gradient-color1: #96e7f9;
+  --gradient-color2: #92aeff;
+  --gradient-color3: #ffbff8;
+  --gradient-color4: #ff8705;
+}
+.FeaturedCaseStudies li.FeaturedCaseStudyActive .FeaturedCaseStudiesCTALabel {
+  transform: translate(0);
+}
+.FeaturedCaseStudies li.FeaturedCaseStudyActive .FeaturedCaseStudiesText {
+  opacity: 1;
+}
+.FeaturedCaseStudies li a.Overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.FeaturedCaseStudiesFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-top: auto;
+  align-items: center;
+}
+.FeaturedCaseStudiesText {
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+}
+.FeaturedCaseStudiesCTA {
+  display: flex;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.FeaturedCaseStudiesCTAIcon {
+  height: 40px;
+  width: 40px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px #e7e7e7 solid;
+  border-left: 0;
+  flex-shrink: 0;
+  z-index: 2;
+}
+.FeaturedCaseStudiesCTALabel {
+  background: #fff;
+  border: 1px #e7e7e7 solid;
+  display: flex;
+  padding-left: 1rem;
+  border-right: 0;
+  transform: translate(calc(100% - 1px));
+  transition: 0.15s transform ease-out;
+}
+.FeaturedCaseStudiesCTAChevron {
+  width: 8px;
+  height: 8px;
+  transform: rotate(-90deg);
+}
+.FeaturedCaseStudiesLogo {
+  max-width: 7em;
+  max-height: 4em;
+  object-fit: contain;
+  width: auto;
+}
+.SwitchContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 3rem;
+}
+@media (min-width: 1300px) {
+  .FeaturedCaseStudiesText {
+    min-width: 760px;
+  }
+  .FeaturedCaseStudies:has(li.FeaturedCaseStudyActive:nth-child(1)) {
+    grid-template-columns: 4fr 1fr 1fr;
+  }
+  .FeaturedCaseStudies:has(li.FeaturedCaseStudyActive:nth-child(2)) {
+    grid-template-columns: 1fr 4fr 1fr;
+  }
+  .FeaturedCaseStudies:has(li.FeaturedCaseStudyActive:nth-child(3)) {
+    grid-template-columns: 1fr 1fr 4fr;
+  }
+  .FeaturedCaseStudiesCTA {
+    opacity: 0;
+  }
+  .FeaturedCaseStudyActive .FeaturedCaseStudiesCTA {
+    opacity: 1;
+  }
+}
+@media (max-width: 1299px) {
+  .FeaturedCaseStudies {
+    grid-template-columns: 90% 90% 90%;
+    overflow: auto;
+  }
+  .FeaturedCaseStudiesText {
+    font-size: 2rem;
+  }
+  .FeaturedCaseStudies li {
+    --gradient-color1: #96e7f9;
+    --gradient-color2: #92aeff;
+    --gradient-color3: #ffbff8;
+    --gradient-color4: #ff8705;
+  }
+  .FeaturedCaseStudies li .FeaturedCaseStudiesCTALabel {
+    transform: translate(0);
+  }
+  .FeaturedCaseStudies li .FeaturedCaseStudiesText {
+    opacity: 1;
+  }
+  .FeaturedCaseStudiesFooter {
+    margin-top: 3rem;
+  }
+}
+@media (min-width: 1600px) {
+  .FeaturedCaseStudiesCTA {
+    position: absolute;
+    right: 2.5rem;
+    opacity: 1;
+  }
+}
+
+/* ---- Post cards ---- */
+.CardContainer {
+  container-type: inline-size;
+}
+.Post {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  column-gap: 5rem;
+  row-gap: 1rem;
+}
+.PostContent {
+  display: flex;
+  flex-direction: column;
+}
+.PostTitle {
+  margin-bottom: 1rem;
+}
+.PostTitle a {
+  text-decoration: none;
+  color: #000;
+}
+.PostFooter {
+  display: flex;
+  gap: 1rem;
+  color: #7f7f7f;
+  align-items: center;
+  margin-top: auto;
+  flex-wrap: wrap;
+  row-gap: 0.25rem;
+}
+.PostText {
+  color: #5f5f5f;
+  margin-bottom: 2rem;
+  text-wrap: pretty;
+}
+.PostThumbnail {
+  aspect-ratio: 400/225;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  display: block;
+}
+.PostThumbnail.PostThumbnailVertical {
+  aspect-ratio: 9/16;
+  max-width: 200px;
+  margin: 0 auto;
+}
+.PostImage {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.15s ease-in-out;
+}
+.CardContainer:hover .PostImage {
+  transform: scale(1.08);
+}
+.PostFooterLink {
+  text-decoration: none;
+  transition: color 75ms ease-out;
+}
+.PostFooterLink:hover {
+  color: #000;
+}
+@container (width < 800px) {
+  .Post {
+    display: flex;
+    flex-direction: column;
+  }
+  .PostThumbnail {
+    order: -1;
+  }
+}

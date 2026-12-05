@@ -1,0 +1,130 @@
+.Grid {
+  grid-column: full;
+  position: relative;
+  border-top: 1px rgba(0, 0, 0, 0.08) solid;
+  padding: 3rem 0;
+}
+.Controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 0 var(--gap) var(--gap) var(--gap);
+  width: 100%;
+}
+.Label {
+  color: #7f7f7f;
+}
+.Embla {
+  margin: auto;
+  --slide-height: 19rem;
+  --slide-spacing: 5rem;
+  --slide-size: 480px;
+}
+.EmblaViewport {
+  overflow: hidden;
+  transition: height 0.3s ease;
+}
+.EmblaContainer {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+  margin-left: calc(var(--slide-spacing) * -1);
+  align-items: flex-start;
+}
+.EmblaSlide {
+  transform: translateZ(0);
+  flex: 0 0 90%;
+  min-width: 0;
+  padding-left: var(--slide-spacing);
+  box-sizing: border-box;
+}
+.EmblaControls {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+.EmblaButtons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-items: center;
+}
+.EmblaButton {
+  width: 40px;
+  height: 40px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px #e7e7e7 solid;
+  color: #000;
+  cursor: pointer;
+  padding: 0;
+}
+.EmblaButtonNext {
+  border-left: 0;
+}
+.EmblaChevron {
+  width: 8px;
+  height: 8px;
+}
+.EmblaChevronNext {
+  transform: rotate(-90deg);
+}
+.EmblaChevronPrev {
+  transform: rotate(90deg);
+}
+.EmblaButton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.Article {
+  display: flex;
+  gap: 1rem;
+  flex-direction: column;
+  position: relative;
+}
+.ArticleThumbnail {
+  aspect-ratio: 322/181;
+  width: 100%;
+  object-fit: cover;
+  height: auto;
+}
+.ArticleLink {
+  color: #000;
+  text-decoration: none;
+}
+.ArticleLabel {
+  color: #7f7f7f;
+}
+.ArticleLink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+@media (min-width: 900px) {
+  .Controls {
+    width: 300px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    z-index: 2;
+    padding: 7.5rem 2.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    mask-image: linear-gradient(var(--mask-direction, to right), hsl(0 0% 0% / 1), hsl(0 0% 0% / 1) 60%, hsl(0 0% 0% / 0));
+    -webkit-mask-image: linear-gradient(var(--mask-direction, to right), hsl(0 0% 0% / 1), hsl(0 0% 0% / 1) 60%, hsl(0 0% 0% / 0));
+  }
+  .EmblaControls {
+    margin-top: 1.8rem;
+  }
+  .EmblaSlide {
+    flex: 0 0 var(--slide-size);
+  }
+  .Grid {
+    padding: 7.5rem 0;
+  }
+}

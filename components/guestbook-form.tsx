@@ -113,7 +113,7 @@ export default function GuestbookForm() {
         className="border-l-2 border-primary/70 pl-6 md:pl-8"
         noValidate
       >
-        <h2 className="font-funnel-display text-xl md:text-2xl font-semibold text-foreground mb-5 tracking-tight">
+        <h2 className="font-pixel text-xl md:text-2xl font-semibold text-foreground mb-5 tracking-tight">
           Sign the book
         </h2>
 
@@ -185,7 +185,7 @@ export default function GuestbookForm() {
 
       <section>
         <div className="flex items-baseline justify-between mb-8">
-          <h2 className="font-funnel-display text-xl md:text-2xl font-semibold text-foreground tracking-tight">
+          <h2 className="font-pixel text-xl md:text-2xl font-semibold text-foreground tracking-tight">
             Recent entries
           </h2>
           <span className="text-xs uppercase tracking-[0.18em] text-muted-foreground">

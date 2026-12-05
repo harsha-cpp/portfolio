@@ -1,0 +1,16 @@
+.LogosSection {
+  position: relative;
+}
+.Title {
+  grid-column: content;
+  color: #7f7f7f;
+  padding: 6.25rem 0;
+  justify-self: center;
+  text-align: center;
+}
+.Grid {
+  grid-column: full;
+  border-top: 1px rgba(0, 0, 0, 0.08) solid;
+  border-bottom: 1px rgba(0, 0, 0, 0.08) solid;
+  padding: 2rem 0;
+}

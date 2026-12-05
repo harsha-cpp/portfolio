@@ -1,0 +1,278 @@
+.HomeProductFeatures {
+  border-bottom: 1px rgba(0, 0, 0, 0.08) solid;
+}
+.Grid {
+  grid-column: full;
+}
+.FeatureGrid {
+  display: grid;
+  background-color: #fff;
+}
+.FeatureTitle {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.FeatureLabel {
+  color: #7f7f7f;
+}
+.FeatureContent {
+  margin-top: 1rem;
+}
+.Feature {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  justify-content: space-between;
+  padding: 5rem 2.5rem;
+  border-top: 1px rgba(0, 0, 0, 0.08) solid;
+  grid-column: 1;
+  grid-row: 1;
+}
+.FeatureButtons {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.FeatureCommandLine {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: center;
+  align-self: center;
+  background: #000;
+  z-index: 3;
+  color: #fff;
+  padding: 0.5rem 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.Highlight + .Highlight {
+  padding-top: 2rem;
+  margin-top: 2rem;
+  border-top: 1px #d9d9d9 solid;
+}
+.HighlightTitle {
+  font-weight: 400;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+.HighlightIcon {
+  border: 1px #000 solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+.HighlightTitle:has(.HighlightIcon) {
+  gap: 1.5rem;
+}
+.HighlightTitle:not(:has(.HighlightIcon))::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background: #000;
+  margin-top: 2px;
+}
+.SlideTitle {
+  font-weight: 400;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+.SlideTitle::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  background: #000;
+  margin-top: 2px;
+  opacity: 0;
+}
+.SlideTitle span {
+  transform: translate(-16px);
+  transition: transform 75ms ease-out;
+  display: inline-block;
+}
+.SlidesTrigger {
+  color: #7f7f7f;
+}
+.SlidesTriggerActive,
+.SlidesTrigger:hover {
+  color: #000;
+}
+.SlidesTriggerActive .SlideTitle span,
+.SlidesTrigger:hover .SlideTitle span {
+  transform: translate(0);
+}
+.SlidesTriggerActive .SlideTitle::before,
+.SlidesTrigger:hover .SlideTitle::before {
+  opacity: 1;
+}
+.HighlightText {
+  color: #5f5f5f;
+  text-wrap: pretty;
+  margin-top: 0.5rem;
+}
+.FeatureImage {
+  height: auto;
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  max-width: 800px;
+  justify-self: center;
+  align-self: flex-end;
+}
+.SlidesImages {
+  display: grid;
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: center;
+  align-self: flex-end;
+  align-items: flex-end;
+}
+.SlidesImages > * {
+  grid-column: 1;
+  grid-row: 1;
+  height: auto;
+  width: 100%;
+  max-width: 800px;
+}
+.SlideImage {
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+}
+.SlideImageActive {
+  opacity: 1;
+}
+.SlidesTrigger {
+  margin-bottom: 2rem;
+}
+.SlidesTrigger + .SlidesTrigger {
+  padding-top: 2rem;
+  border-top: 1px #d9d9d9 solid;
+}
+.SlidesTrigger summary {
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+}
+.SlidesTrigger summary::-webkit-details-marker {
+  display: none;
+}
+.SlidesTrigger::details-content {
+  transition:
+    height 0.15s ease,
+    content-visibility 0.15s ease allow-discrete;
+  height: 0;
+  overflow: clip;
+}
+.SlidesTrigger[open]::details-content {
+  height: auto;
+}
+.CodeBlockCopyButton {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  display: grid;
+  color: #fff;
+  transition: opacity 75ms ease-out;
+  cursor: pointer;
+  padding: 0;
+}
+.CodeBlockCopyButton:hover {
+  opacity: 0.7;
+}
+.CodeBlockCopyButtonCopied {
+  opacity: 1;
+}
+.CodeBlockCopyButtonCopied .CodeBlockCopyIcon {
+  opacity: 0;
+}
+.CodeBlockCopyButtonCopied .CodeBlockCheckIcon {
+  opacity: 1;
+}
+.CodeBlockCopyIcon,
+.CodeBlockCheckIcon {
+  grid-column: 1;
+  grid-row: 1;
+  transition: opacity 75ms ease-in-out;
+  justify-self: center;
+  align-self: center;
+}
+.CodeBlockCheckIcon {
+  opacity: 0;
+}
+@media (max-width: 500px) {
+  .FeatureCommandLineText {
+    font-size: 1rem;
+  }
+}
+@media (min-width: 500px) {
+  .FeatureCommandLine {
+    padding: 1rem 1.5rem;
+  }
+}
+@media (min-width: 501px) {
+  .CodeBlockCopyButton {
+    transform: scale(1.5);
+    transform-origin: top center;
+  }
+}
+@media (min-width: 1250px) {
+  .FeatureGrid {
+    min-height: 680px;
+    position: sticky;
+    top: 100px;
+  }
+  .Feature {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+  }
+  .FeatureTitle {
+    flex-basis: 380px;
+  }
+  .FeatureSubtitle {
+    margin-bottom: 3rem;
+  }
+  .FeatureContent {
+    grid-column: 3;
+  }
+}
+@media (max-width: 1249px) {
+  .Feature {
+    padding-bottom: 0;
+  }
+  .SlidesImages {
+    margin-bottom: 0;
+  }
+  .FeatureImage {
+    width: 100%;
+    height: auto;
+    align-self: center;
+  }
+  .SlidesImages,
+  .FeatureImage,
+  .FeatureCommandLine {
+    grid-row: 2;
+  }
+  .SlidesImages > * {
+    width: 100%;
+  }
+  .FeatureImage,
+  .SlidesImages {
+    order: 3;
+  }
+}
+@media (min-width: 700px) and (max-width: 1249px) {
+  .Feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20vw;
+  }
+}

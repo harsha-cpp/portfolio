@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 56 56" height="56" width="56">
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M35.4453 15.4009H40.5997V20.5552"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M35.4453 40.5999H40.5997V35.4456"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M20.5567 40.5999H15.4023V35.4456"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M20.5567 15.4011H15.4023V20.5555"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M17.7617 40.6001H38.236"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M20.6523 15.4009V40.5999"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M35.3516 40.5999V15.4009"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M24.8516 23.0132H26.4265"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M24.8516 19.0757H26.4265"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M29.5742 23.0132H31.1492"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M29.5742 19.0757H31.1492"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M24.8516 26.9504H26.4265"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M29.5742 26.9504H31.1492"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M24.8516 30.8879H26.4265"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M29.5742 30.8879H31.1492"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M25.6367 40.6V34.8252H30.3615V40.6"></path>
+<path stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M19.3398 15.4009H36.6642"></path>
+<path stroke-dasharray="2 2" stroke-linejoin="round" stroke-linecap="round" stroke="black" d="M44.7992 16.8V11.2H39.1992M44.7992 39.2V44.8H39.1992M11.1992 16.8V11.2H16.7992M11.1992 39.2V44.8H16.7992"></path>
+</svg>

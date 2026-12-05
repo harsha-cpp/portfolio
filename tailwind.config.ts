@@ -5,7 +5,7 @@ const config = {
   content: [
     "./components/**/*.{ts,tsx}",
     "./app/**/*.{ts,tsx}",
-    "*.{js,ts,jsx,tsx,mdx}",
+    "./lib/**/*.{ts,tsx}",
   ],
   theme: {
     container: {
@@ -57,9 +57,9 @@ const config = {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        lexend: ["var(--font-lexend)", "sans-serif"],
-        "funnel-display": ["var(--font-funnel-display)", "sans-serif"],
-        "space-grotesk": ["var(--font-space-grotesk)", "sans-serif"],
+        sans: ["var(--font-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "SFMono-Regular", "monospace"],
+        pixel: ["var(--font-pixel)", "var(--font-mono)", "monospace"],
       },
       keyframes: {
         "accordion-down": {
@@ -91,7 +91,7 @@ const config = {
       },
     },
   },
-  plugins: [],
+  plugins: [require("tailwindcss-animate")],
 } satisfies Config
 
 export default config

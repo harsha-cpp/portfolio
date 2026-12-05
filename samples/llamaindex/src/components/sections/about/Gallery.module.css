@@ -1,0 +1,24 @@
+.GalleryGrid {
+  --spacing: clamp(3rem, 5vw, 5rem);
+  grid-column: content;
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+  max-width: 1800px;
+  margin: var(--spacing) auto;
+  width: 100%;
+}
+.GalleryImage {
+  border-radius: 8px;
+  max-width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 550px) {
+  .GalleryGrid {
+    grid-template-columns: 1fr;
+  }
+  .GalleryImage {
+    height: auto;
+  }
+}

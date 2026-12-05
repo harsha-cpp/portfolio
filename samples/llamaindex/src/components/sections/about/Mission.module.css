@@ -1,0 +1,30 @@
+.IntroGrid {
+  --spacing: clamp(3rem, 5vw, 5rem);
+  grid-column: content;
+  max-width: 688px;
+  width: 100%;
+  margin: var(--spacing) auto;
+}
+.IntroLabel {
+  color: #7f7f7f;
+  margin-bottom: 2.5rem;
+}
+.RevealTextContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  color: #000;
+}
+.RevealTextHighlightBlue {
+  background: linear-gradient(90deg, #3ac6fa, #478bfe);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.RevealTextHighlightPurple {
+  background: linear-gradient(90deg, #6a77fc, #ff8de8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-block;
+}

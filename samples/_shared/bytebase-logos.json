@@ -1,0 +1,20 @@
+[
+  {"out": "../bytebase/public/content/customers/dwellio/dwellio-logo.svg", "text": "Dwellio", "font": "Outfit", "weight": 650, "width": 274, "height": 64, "mark": "half", "tracking": -0.02},
+  {"out": "../bytebase/public/content/customers/lumio/lumio-logo.svg", "text": "Lumio", "font": "Sora", "weight": 700, "width": 585, "height": 145, "mark": "bars", "tracking": -0.03},
+  {"out": "../bytebase/public/content/customers/quill/quill-logo.svg", "text": "quill", "font": "DMSerifDisplay-Regular", "width": 81, "height": 18, "color": "#111819"},
+  {"out": "../bytebase/public/content/customers/stratum/stratum-logo.svg", "text": "Stratum", "font": "SpaceGrotesk", "weight": 700, "width": 102, "height": 24, "mark": "diamond", "tracking": -0.02},
+  {"out": "../bytebase/public/content/customers/paynova/paynova-logo.svg", "text": "PayNova", "font": "Manrope", "weight": 800, "width": 110, "height": 26, "mark": "circle", "tracking": -0.03},
+  {"out": "../bytebase/public/content/customers/kvara/kvara-logo.svg", "text": "KVARA", "font": "ArchivoBlack-Regular", "width": 64, "height": 18, "tracking": 0.04},
+  {"out": "../bytebase/public/content/customers/souqly/souqly-logo.svg", "text": "souqly", "font": "Righteous-Regular", "width": 79, "height": 32, "mark": "square"},
+  {"out": "../bytebase/public/content/customers/harborline/harborline-logo.svg", "text": "Harborline", "font": "Geist", "weight": 600, "width": 142, "height": 30, "mark": "ring", "tracking": -0.02},
+
+  {"out": "/tmp/bblogos/vectra.json", "text": "Vectra", "font": "Lexend", "weight": 600, "width": 96, "height": 24, "mark": "tri", "tracking": -0.02},
+  {"out": "/tmp/bblogos/aurelia.json", "text": "AURELIA", "font": "Fraunces", "weight": 500, "width": 119, "height": 30, "tracking": 0.12, "textScale": 0.8},
+  {"out": "/tmp/bblogos/lumio.json", "text": "Lumio", "font": "Sora", "weight": 700, "width": 89, "height": 22, "mark": "bars", "tracking": -0.03},
+  {"out": "/tmp/bblogos/kirin.json", "text": "kirin", "font": "Unbounded", "weight": 700, "width": 83, "height": 26, "tracking": -0.02},
+  {"out": "/tmp/bblogos/quill.json", "text": "quill", "font": "DMSerifDisplay-Regular", "width": 66, "height": 15},
+  {"out": "/tmp/bblogos/northbank.json", "text": "NorthBank", "font": "Sora", "weight": 700, "width": 106, "height": 33, "mark": "grid", "tracking": -0.03, "textScale": 0.82},
+  {"out": "/tmp/bblogos/telara.json", "text": "Telara", "font": "Syne", "weight": 700, "width": 72, "height": 49, "mark": "leaf", "markScale": 0.4},
+  {"out": "/tmp/bblogos/souqly.json", "text": "souqly", "font": "Righteous-Regular", "width": 79, "height": 32, "mark": "square"},
+  {"out": "/tmp/bblogos/wordmark.json", "text": "harsha", "font": "Geist", "weight": 600, "width": 132, "height": 28, "mark": "brand", "markScale": 0.92, "tracking": -0.045, "align": "left", "pad": 0.04, "color": "currentColor"}
+]

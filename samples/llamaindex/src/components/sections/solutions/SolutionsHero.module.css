@@ -1,0 +1,73 @@
+.Hero {
+  padding: 3rem 0;
+  overflow: hidden;
+  position: relative;
+}
+.Grid {
+  grid-column: content;
+  display: grid;
+  align-items: center;
+}
+.HeroHeader {
+  text-wrap: balance;
+}
+.HeroContent {
+  max-width: 68ch;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+.HeroButtons {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.Illustration {
+  grid-column: full;
+  position: absolute;
+  top: -50px;
+  right: 0;
+  display: none;
+}
+/* Tag */
+.Tag {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 5rem;
+}
+.TagVariantAccent {
+  --tag-text-color: var(--page-accent-text-color, #000);
+  --tag-bg-color: var(--page-accent-color, #fff);
+}
+.Tag .Label {
+  color: var(--tag-text-color) !important;
+  background: var(--tag-bg-color);
+  padding: 0.5rem 0.75rem;
+}
+.IconWrapper {
+  color: var(--tag-text-color);
+  background: var(--tag-bg-color);
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+}
+@media (min-width: 800px) {
+  .Grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .Illustration {
+    display: block;
+    right: -12em;
+  }
+}
+@media (min-width: 1200px) {
+  .Illustration {
+    right: 0;
+  }
+}
