@@ -5,6 +5,7 @@ import { ArrowUpRight } from "lucide-react"
 import { FEATURES, SITE, SOCIALS } from "@/lib/data"
 import PixelField from "@/components/shell/pixel-field"
 import { RailLabel } from "@/components/shell/left-rail"
+import SiteRadio from "@/components/shell/site-radio"
 import SocialIcon from "@/components/shell/social-icon"
 
 export function useIstClock() {
@@ -79,6 +80,7 @@ export default function RightRail() {
           >
             Book a call ↗
           </a>
+          <SiteRadio />
         </div>
       </div>
 

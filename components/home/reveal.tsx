@@ -9,7 +9,7 @@ export default function Reveal({ children, className, delay = 0 }: { children: R
   const shown = useInView(ref, { once: true, margin: "0px 0px -12% 0px" })
 
   return (
-    <div ref={ref} data-shown={shown} className={cn("dither-reveal", className)} style={delay ? { animationDelay: `${delay}s` } : undefined}>
+    <div ref={ref} data-shown={shown} className={cn("step-reveal", className)} style={delay ? { animationDelay: `${delay}s` } : undefined}>
       {children}
     </div>
   )

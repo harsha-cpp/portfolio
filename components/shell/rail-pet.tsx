@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react"
 import { AnimatePresence, motion, useAnimationControls, useMotionValue, useReducedMotion } from "framer-motion"
 import { OPEN_PALETTE_EVENT } from "@/components/command-palette"
+import { RADIO_EVENT } from "@/components/shell/site-radio"
 import { cn } from "@/lib/utils"
 
 const DEFAULT_NAME = "Tofu"
@@ -162,6 +163,7 @@ const WAKE_LINES = ["Mmh? I'm up, I'm up.", "Oh! You're back.", "Good nap. What 
 const DARK_LINES = ["Who turned off the lights?", "Ooh, night mode. Cozy."]
 const LIGHT_LINES = ["Bright! My eyes!", "Good morning, apparently."]
 const PALETTE_LINES = ["Ooh, the secret search.", "Cmd+K. You know the shortcuts."]
+const MUSIC_LINES = ["Ooh, music. I can work to this.", "Good tune. Watch me bop."]
 const FAST_LINES = ["Whoa, slow down! I'm still reading.", "You scroll fast. I have short legs."]
 const RENAME_LINES = ["{name}. I like it.", "I'm {name} now. Nice to meet you again."]
 const NOTHING_NEW_LINES = ["That's everything I know about this part.", "I'm out of facts here. Try another section."]
@@ -546,6 +548,11 @@ export function useRailPet(section: string | null, pathname: string) {
     const onPalette = () => {
       if (!asleepRef.current) say(pick(PALETTE_LINES))
     }
+    const onMusic = () => {
+      if (asleepRef.current) return
+      trick("wiggle")
+      say(pick(MUSIC_LINES))
+    }
     const theme = new MutationObserver(() => {
       if (asleepRef.current) return
       say(pick(document.documentElement.classList.contains("dark") ? DARK_LINES : LIGHT_LINES))
@@ -556,6 +563,7 @@ export function useRailPet(section: string | null, pathname: string) {
     window.addEventListener("scroll", active, { passive: true })
     window.addEventListener("resize", measure)
     window.addEventListener(OPEN_PALETTE_EVENT, onPalette)
+    window.addEventListener(RADIO_EVENT, onMusic)
     return () => {
       theme.disconnect()
       window.removeEventListener("pointermove", onMove)
@@ -563,8 +571,9 @@ export function useRailPet(section: string | null, pathname: string) {
       window.removeEventListener("scroll", active)
       window.removeEventListener("resize", measure)
       window.removeEventListener(OPEN_PALETTE_EVENT, onPalette)
+      window.removeEventListener(RADIO_EVENT, onMusic)
     }
-  }, [measure, say, wake])
+  }, [measure, say, trick, wake])
 
   useEffect(() => {
     if (!chewing) return setChewFrame(false)
