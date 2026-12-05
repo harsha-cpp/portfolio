@@ -1,114 +1,79 @@
 "use client"
 
 import { useState } from "react"
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { ExternalLink, ChevronDown } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
 import { experiences, type Experience as ExperienceEntry } from "@/lib/data"
+import Reveal from "@/components/home/reveal"
 import SectionHeading from "@/components/home/section-heading"
 
-function ExperienceCard({ experience, index }: { experience: ExperienceEntry; index: number }) {
+function ExperienceRow({ experience, index }: { experience: ExperienceEntry; index: number }) {
   const [open, setOpen] = useState(false)
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: index * 0.06 }}
-      className="timeline-item"
-    >
-      <Card className="relative overflow-hidden border border-border shadow-none transition-all duration-300 hover:border-foreground/20 hover:shadow-[var(--shadow-card)]">
-        <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-primary via-primary/40 to-transparent" />
-
-        {/* ── Always-visible header ── */}
-        <button
-          type="button"
-          onClick={() => setOpen((o) => !o)}
-          className="w-full text-left"
-          aria-expanded={open}
-        >
-          <CardContent className="p-5 md:p-6">
-            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2">
-              <div className="flex-1 min-w-0">
-                <h3 className="font-pixel text-xl font-semibold tracking-tight text-foreground">{experience.title}</h3>
-                <p className="text-muted-foreground text-sm">{experience.company}</p>
-              </div>
-
-              <div className="flex sm:flex-col sm:items-end items-center gap-2 sm:gap-1 flex-shrink-0">
-                <Badge variant="outline" className="rounded-full border-border font-mono text-xs font-normal text-muted-foreground">
-                  {experience.period}
-                </Badge>
-                <span className="text-xs text-muted-foreground/70">{experience.location}</span>
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-1.5 mt-3">
-              {experience.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            {/* chevron */}
-            <div className="flex justify-end mt-3">
-              <motion.div
-                animate={{ rotate: open ? 180 : 0 }}
-                transition={{ duration: 0.2 }}
+    <Reveal delay={index * 0.07}>
+      <div className={`group transition-colors hover:bg-muted/40 ${open ? "bg-muted/40" : ""}`}>
+        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="block w-full py-5 text-left sm:px-3">
+          <div className="flex items-baseline justify-between gap-4">
+            <h3 className="flex items-center font-pixel text-2xl font-medium">
+              <span
+                aria-hidden="true"
+                className={`h-2 shrink-0 bg-primary transition-[width,margin] duration-200 group-hover:mr-3 group-hover:w-2 ${open ? "mr-3 w-2" : "w-0"}`}
+              />
+              <span className="mr-2">{experience.title}</span>
+              <span
+                aria-hidden="true"
+                className={`font-mono text-base transition-colors group-hover:text-primary ${open ? "text-primary" : "text-muted-foreground"}`}
               >
-                <ChevronDown className="h-4 w-4 text-muted-foreground/50" />
-              </motion.div>
-            </div>
-          </CardContent>
+                {open ? "[-]" : "[+]"}
+              </span>
+            </h3>
+            <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">{experience.period}</span>
+          </div>
+          <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+            {experience.company}, {experience.location}
+          </p>
+          <p className="mt-3 font-mono text-[11px] text-muted-foreground/80">{experience.tags.join("  ·  ")}</p>
         </button>
 
-        {/* ── Collapsible achievements ── */}
         <AnimatePresence initial={false}>
           {open && (
             <motion.div
               key="content"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.25, ease: "easeInOut" }}
-              style={{ overflow: "hidden" }}
+              initial={{ height: 0 }}
+              animate={{ height: "auto" }}
+              exit={{ height: 0 }}
+              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
             >
-              <div className="px-5 md:px-6 pb-5 md:pb-6 border-t border-border/30 pt-4">
-                <ul className="space-y-2">
+              <div className="pb-6 sm:px-3">
+                <ul className="space-y-3 border-t border-dashed border-border pt-5">
                   {experience.achievements.map((achievement, i) => (
-                    <li key={i} className="flex items-start">
-                      <span className="mr-2.5 mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-primary" />
-                      <span className="text-sm text-muted-foreground">{achievement}</span>
+                    <li key={i} className="flex items-start gap-3">
+                      <span aria-hidden="true" className="mt-[9px] h-1.5 w-1.5 shrink-0 bg-primary" />
+                      <span className="text-[14px] leading-relaxed text-muted-foreground">{achievement}</span>
                     </li>
                   ))}
                 </ul>
 
                 {experience.link && (
-                  <div className="flex justify-start mt-4">
-                    <a
-                      href={experience.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      className="group inline-flex items-center gap-2 rounded-full border border-border px-3.5 py-2 text-xs font-medium text-muted-foreground transition-colors duration-200 hover:border-foreground/30 hover:text-foreground"
-                    >
-                      <ExternalLink className="h-3.5 w-3.5 group-hover:scale-110 transition-transform duration-200" />
-                      Visit Website
-                    </a>
-                  </div>
+                  <a
+                    href={experience.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group/link mt-5 inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground transition-colors hover:text-primary"
+                  >
+                    {experience.link.replace(/^https?:\/\//, "")}
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
+                  </a>
                 )}
               </div>
             </motion.div>
           )}
         </AnimatePresence>
-      </Card>
-    </motion.div>
+      </div>
+    </Reveal>
   )
 }
 
@@ -120,6 +85,7 @@ export default function Experience() {
           <SectionHeading
             id="experience-title"
             eyebrow="Experience"
+            variant="tab"
             title={
               <>
                 Where I&apos;ve <span className="serif-accent font-normal">worked.</span>
@@ -128,9 +94,9 @@ export default function Experience() {
             aside="Tap a role to see what I shipped there."
           />
 
-          <div className="space-y-4">
+          <div className="space-y-1">
             {experiences.map((experience, index) => (
-              <ExperienceCard key={index} experience={experience} index={index} />
+              <ExperienceRow key={index} experience={experience} index={index} />
             ))}
           </div>
         </div>

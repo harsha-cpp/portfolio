@@ -71,6 +71,7 @@ export default function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="container-page py-16 sm:py-20">
       <SectionHeading
         id="contact-title"
+        variant="tab"
         eyebrow="Contact"
         title={
           <>
@@ -81,7 +82,7 @@ export default function Contact() {
       />
 
       <Reveal>
-        <dl className="divide-y divide-border border-y border-border">
+        <dl className="rows-stitch">
           {rows.map((row) => (
             <div key={row.label} className="grid gap-1 py-3.5 text-[15px] sm:grid-cols-[132px_minmax(0,1fr)] sm:gap-6">
               <dt className="eyebrow sm:pt-1">{row.label}</dt>

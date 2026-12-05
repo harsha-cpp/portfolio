@@ -1,56 +1,44 @@
 "use client"
 
-import { ExternalLink, ArrowRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 import { projects } from "@/lib/data"
+import Reveal from "@/components/home/reveal"
 import SectionHeading from "@/components/home/section-heading"
 
 const featured = projects.filter((project) => project.featured)
 
-function ProjectCard({ project }: { project: typeof featured[number] }) {
-  const router = useRouter()
-
+function ProjectRow({ project }: { project: (typeof featured)[number] }) {
   return (
-    <div
-      className="group relative flex min-h-[76px] cursor-pointer items-center overflow-hidden rounded-xl border border-border bg-background px-6 py-4 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:border-foreground/20 hover:shadow-[var(--shadow-card)]"
-      onClick={() => router.push(`/projects/${project.slug}`)}
-    >
-      {/* left accent bar */}
-      <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-gradient-to-b from-primary via-primary/40 to-transparent" />
-
-      {/* project name — left */}
-      <div className="flex-1 min-w-0 pr-4">
-        <span className="block truncate font-pixel text-lg font-semibold tracking-tight text-foreground transition-colors duration-200 group-hover:text-primary">
-          {project.title}
-        </span>
-
-      </div>
-
-      {/* right side: primary stack badge + live link + arrow */}
-      <div className="flex items-center gap-3 flex-shrink-0">
-        {/* primary stack pill */}
-        <span className="hidden rounded-full border border-border px-3 py-1 font-mono text-[11px] text-muted-foreground sm:inline-flex">
-          {project.tags[0]}
-        </span>
-
-        {/* live link — real <a>, stops propagation to prevent double-nav */}
-        {project.liveLink && (
+    <div className="group relative py-5 transition-colors hover:bg-muted/40 sm:px-3">
+      <div className="flex items-baseline justify-between gap-4">
+        <h3 className="flex items-center font-pixel text-2xl font-medium">
+          <span aria-hidden="true" className="h-2 w-0 shrink-0 bg-primary transition-[width,margin] duration-200 group-hover:mr-3 group-hover:w-2" />
+          <Link href={`/projects/${project.slug}`} className="mr-2 after:absolute after:inset-0">
+            {project.title}
+          </Link>
+          <ArrowRight
+            aria-hidden="true"
+            className="h-5 w-5 text-muted-foreground transition-[transform,color] group-hover:translate-x-0.5 group-hover:text-primary"
+          />
+        </h3>
+        {project.liveLink ? (
           <a
             href={project.liveLink}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={(e) => e.stopPropagation()}
-            className="p-1.5 text-muted-foreground/50 hover:text-primary transition-colors duration-200"
             aria-label={`Open ${project.title} live site`}
+            className="relative z-10 inline-flex shrink-0 items-center gap-1 font-mono text-[11px] text-muted-foreground transition-colors hover:text-primary"
           >
-            <ExternalLink className="h-3.5 w-3.5" />
+            live
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
+        ) : (
+          <span className="shrink-0 font-mono text-[11px] text-muted-foreground">case study</span>
         )}
-
-        {/* arrow */}
-        <ArrowRight className="h-4 w-4 text-muted-foreground/30 group-hover:text-primary group-hover:translate-x-0.5 transition-all duration-200" />
       </div>
+      <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">{project.tagline}</p>
+      <p className="mt-3 font-mono text-[11px] text-muted-foreground/80">{project.tags.slice(0, 5).join("  ·  ")}</p>
     </div>
   )
 }
@@ -65,6 +53,7 @@ export default function Projects() {
             <SectionHeading
               id="work-title"
               eyebrow="Work"
+              variant="tab"
               title={
                 <>
                   Things I&apos;ve <span className="serif-accent font-normal">built.</span>
@@ -73,9 +62,11 @@ export default function Projects() {
               aside="Products, developer tools and experiments, each with a full case study."
             />
 
-            <div className="flex flex-col gap-3">
-              {featured.map((project) => (
-                <ProjectCard key={project.slug} project={project} />
+            <div className="space-y-1">
+              {featured.map((project, i) => (
+                <Reveal key={project.slug} delay={i * 0.07}>
+                  <ProjectRow project={project} />
+                </Reveal>
               ))}
             </div>
 

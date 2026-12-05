@@ -57,6 +57,7 @@ export default function Activity() {
       <SectionHeading
         id="activity-title"
         eyebrow="Activity"
+        variant="numeral"
         title={
           <>
             Building <span className="text-primary">in public.</span>
@@ -69,7 +70,7 @@ export default function Activity() {
       </Reveal>
       <Reveal className="mt-12">
         <p className="eyebrow mb-4">Merged upstream</p>
-        <ul className="divide-y divide-border border-y border-border">
+        <ul className="rows-stitch">
           {CONTRIBUTIONS.map((c) => (
             <li key={c.pr}>
               <a

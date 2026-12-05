@@ -132,6 +132,7 @@ export default function TechStack() {
     <section id="stack" aria-labelledby="stack-title" className="container-page py-16 sm:py-20">
       <SectionHeading
         id="stack-title"
+        variant="numeral"
         eyebrow="Stack"
         title={
           <>
@@ -141,7 +142,7 @@ export default function TechStack() {
         aside="Interfaces first, with the backend, data and infrastructure to take a product all the way to production."
       />
 
-      <dl className="divide-y divide-border border-y border-border">
+      <dl>
         {categories.map((cat) => (
           <div key={cat.label} className="grid gap-2 py-4 sm:grid-cols-[132px_minmax(0,1fr)] sm:gap-6">
             <dt className="eyebrow sm:pt-1">{cat.label}</dt>

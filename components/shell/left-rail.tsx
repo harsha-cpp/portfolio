@@ -2,13 +2,14 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { NAV_ITEMS, SPECIAL_PAGES } from "@/lib/data"
 import { cn } from "@/lib/utils"
 import HomeLink from "@/components/shell/home-link"
 import SectionLink from "@/components/shell/section-link"
 import { OPEN_PALETTE_EVENT } from "@/components/command-palette"
 import PixelField from "@/components/shell/pixel-field"
+import { PetMenu, RailPet, useRailPet } from "@/components/shell/rail-pet"
 import ThemeToggle from "@/components/theme-toggle"
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.href.split("#")[1])
@@ -45,10 +46,12 @@ export default function LeftRail() {
   const pathname = usePathname()
   const onHome = pathname === "/"
   const active = useActiveSection(onHome)
+  const railRef = useRef<HTMLElement>(null)
+  const pet = useRailPet(active, pathname)
 
   return (
-    <aside className="sticky top-0 hidden h-screen flex-col overflow-hidden lg:flex" aria-label="Site navigation">
-      <div className="flex min-h-0 flex-1 flex-col gap-8 px-8 pt-10 xl:px-10">
+    <aside ref={railRef} className="sticky top-0 hidden h-screen flex-col overflow-hidden lg:flex" aria-label="Site navigation">
+      <div className="flex min-h-0 flex-1 flex-col gap-8 px-8 pt-10 xl:px-10 [@media(max-height:800px)]:gap-5 [@media(max-height:800px)]:pt-6">
         <HomeLink className="group block">
           <span className="block font-pixel text-[22px] leading-none">Harsha</span>
           <span className="mt-1 block font-pixel text-[22px] leading-none text-muted-foreground transition-colors group-hover:text-foreground">
@@ -96,7 +99,9 @@ export default function LeftRail() {
           </ul>
         </nav>
 
-        <nav aria-label="Pages">
+        <div className="relative">
+          <RailPet pet={pet} boundsRef={railRef} className="absolute right-1 top-9 z-40" />
+          <nav aria-label="Pages">
           <RailLabel>Pages</RailLabel>
           <ul className="space-y-1">
             {[{ name: "All projects", href: "/projects" }, ...SPECIAL_PAGES].map((page) => {
@@ -118,6 +123,7 @@ export default function LeftRail() {
             })}
           </ul>
         </nav>
+        </div>
       </div>
 
       <div className="relative h-[var(--rail-art)] shrink-0 [mask-image:linear-gradient(to_bottom,transparent,black_35%)]">
@@ -125,15 +131,18 @@ export default function LeftRail() {
       </div>
 
       <div className="flex h-[var(--rail-bar)] shrink-0 items-center gap-3 border-t border-border px-8 xl:px-10">
-        <ThemeToggle />
+        <div className="shrink-0">
+          <ThemeToggle />
+        </div>
         <button
           type="button"
           onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}
           className="group flex items-center gap-2 font-mono text-[11px] text-muted-foreground transition-colors hover:text-foreground"
         >
           <kbd className="rounded border border-border px-1.5 py-0.5 transition-colors group-hover:border-foreground">⌘K</kbd>
-          to search
+          <span className="hidden whitespace-nowrap min-[1400px]:inline">to search</span>
         </button>
+        <PetMenu pet={pet} className="ml-auto" />
       </div>
     </aside>
   )

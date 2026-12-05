@@ -8,7 +8,7 @@ import { STUDIES } from "@/lib/portfolio"
 import Reveal from "@/components/home/reveal"
 import SectionHeading from "@/components/home/section-heading"
 
-const UNIT = 4
+const UNIT = 3
 const TV_W = 80
 const TV_H = 64
 const PREVIEW_W = TV_W * UNIT
@@ -108,6 +108,7 @@ export default function Studies() {
       <SectionHeading
         id="interfaces-title"
         eyebrow="Interfaces"
+        variant="numeral"
         title={
           <>
             Three product sites, <span className="text-primary">rebuilt by hand.</span>
@@ -117,7 +118,7 @@ export default function Studies() {
       />
 
       <Reveal>
-        <ul className="divide-y divide-border border-y border-border">
+        <ul className="space-y-1">
           {STUDIES.map((study, i) => (
             <li key={study.index}>
               <a
@@ -134,8 +135,9 @@ export default function Studies() {
                 className="group block py-5 transition-colors hover:bg-muted/40 sm:px-3"
               >
                 <div className="flex items-baseline justify-between gap-4">
-                  <h3 className="flex items-center gap-2 font-pixel text-2xl font-medium">
-                    {study.name}
+                  <h3 className="flex items-center font-pixel text-2xl font-medium">
+                    <span aria-hidden="true" className="h-2 w-0 shrink-0 bg-primary transition-[width,margin] duration-200 group-hover:mr-3 group-hover:w-2" />
+                    <span className="mr-2">{study.name}</span>
                     <ArrowUpRight className="h-5 w-5 text-muted-foreground transition-[transform,color] group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
                   </h3>
                   <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">
