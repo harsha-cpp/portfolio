@@ -4,6 +4,13 @@ import { Analytics } from "@/components/analytics"
 import ClientLayout from "./client"
 import { Suspense } from "react"
 
+const socialCover = {
+  url: "/social/portfolio-cover.png",
+  width: 1734,
+  height: 907,
+  alt: "Harsha Tummalapalli, AI engineer and founder, beside a pixel-art terminal.",
+}
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://harsha16x.in'),
   title: "Harsha Tummalapalli",
@@ -45,6 +52,7 @@ export const metadata: Metadata = {
     description:
       "Harsha Tummalapalli | Full-stack engineer. TypeScript, Go, PostgreSQL, AWS, Azure.",
     siteName: "Harsha Tummalapalli",
+    images: [socialCover],
   },
   twitter: {
     card: "summary_large_image",
@@ -52,6 +60,7 @@ export const metadata: Metadata = {
     description:
       "Harsha Tummalapalli | Full-stack engineer. TypeScript, Go, PostgreSQL, AWS, Azure.",
     creator: "@harsha16x",
+    images: [socialCover],
   },
   robots: {
     index: true,
