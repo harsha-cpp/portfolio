@@ -52,7 +52,7 @@ export default function Hero() {
 
       <ul {...step(2)} className="step-reveal mt-6 list-disc space-y-2 pl-5 text-[17px] leading-[1.7] text-muted-foreground">
         <li>
-          Built a high-traffic LLM model router across AWS and Azure, serving 20M+ tokens per minute at{" "}
+          Built a high-traffic LLM model router across AWS and Azure for serving 20M+ tokens per minute at{" "}
           <SiteLink site="topolabs.ai" />
         </li>
         <li>
