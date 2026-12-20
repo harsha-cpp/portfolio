@@ -23,7 +23,7 @@ const socialCover = {
   url: "/social/cover.png",
   width: 2400,
   height: 1260,
-  alt: "harsha in large pixel letters with an orange cursor, above a pixel-art desk where an orange blob and a blue Go gopher sit, framed by falling pixel rain.",
+  alt: "harsha in large pixel letters with an orange cursor, above a long pixel-art table holding a monitor, a lamp, an orange blob and a blue Go gopher.",
 }
 
 export const metadata: Metadata = {
