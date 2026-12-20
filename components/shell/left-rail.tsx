@@ -11,7 +11,6 @@ import { OPEN_PALETTE_EVENT } from "@/components/command-palette"
 import PixelField from "@/components/shell/pixel-field"
 import DeskScene from "@/components/home/desk-scene"
 import { CatchBall, PetMenu, RailPet, usePets } from "@/components/shell/rail-pet"
-import ThemeToggle from "@/components/theme-toggle"
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.href.split("#")[1])
 
@@ -114,9 +113,6 @@ export default function LeftRail() {
       </div>
 
       <div className="flex h-[var(--rail-bar)] shrink-0 items-center gap-3 border-t border-border px-8 xl:px-10">
-        <div className="shrink-0">
-          <ThemeToggle />
-        </div>
         <button
           type="button"
           onClick={() => window.dispatchEvent(new Event(OPEN_PALETTE_EVENT))}

@@ -552,11 +552,6 @@ function useRailPet(section: string | null, pathname: string, persona: Persona, 
       if (emit({ type: "global", kind: "music" })) return
       say(pick(L.music))
     }
-    const theme = new MutationObserver(() => {
-      if (asleepRef.current || emit({ type: "global", kind: "theme" })) return
-      say(pick(document.documentElement.classList.contains("dark") ? L.dark : L.light))
-    })
-    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
     window.addEventListener("pointermove", onMove, { passive: true })
     window.addEventListener("keydown", active)
     window.addEventListener("scroll", active, { passive: true })
@@ -564,7 +559,6 @@ function useRailPet(section: string | null, pathname: string, persona: Persona, 
     window.addEventListener(OPEN_PALETTE_EVENT, onPalette)
     window.addEventListener(RADIO_EVENT, onMusic)
     return () => {
-      theme.disconnect()
       window.removeEventListener("pointermove", onMove)
       window.removeEventListener("keydown", active)
       window.removeEventListener("scroll", active)

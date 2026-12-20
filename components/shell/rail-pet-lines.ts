@@ -181,8 +181,6 @@ export type Lines = Record<
   | "home"
   | "nap"
   | "wake"
-  | "dark"
-  | "light"
   | "palette"
   | "music"
   | "fast"
@@ -233,8 +231,6 @@ export const TOFU: Persona = {
     home: ["Back in my frame.", "Home. Aligned and everything."],
     nap: ["Low-power mode. Dimming my pixels.", "Nap time. Wake me if someone opens Figma."],
     wake: ["Mmh? I'm up. Was I in the mockup?", "Oh! You're back.", "Good nap. Dreamt in gradients."],
-    dark: ["Dark mode! The orange really pops now.", "Ooh, night mode. Very moody palette."],
-    light: ["Light mode. Very paper, very print.", "Bright! Good for checking contrast."],
     palette: ["A command palette. Designers love those.", "Cmd+K. Keyboard first, very slick."],
     music: ["Ooh, music. I'm animating to the beat.", "Good tune. Feels like a design sprint."],
     fast: ["Whoa, slow down! You're skipping the good layouts.", "You scroll fast. I have short legs."],
@@ -282,8 +278,6 @@ export const GOPHER: Persona = {
     home: ["Back on localhost.", "Home sweet home server."],
     nap: ["Scaling to zero for a bit.", "Going idle. Wake me on a request."],
     wake: ["Cold start... okay, I'm up.", "Request received. I'm awake."],
-    dark: ["Dark mode. Like a server room.", "Lights out. Logs on."],
-    light: ["Too bright. Who opened the data center?", "Daylight. My logs look different."],
     palette: ["Search index warmed up.", "Cmd+K. Indexed and ready."],
     music: ["Good beat. Steady, like a health check.", "This tune has excellent uptime."],
     fast: ["Slow down, I'm buffering.", "Too many requests per second!"],

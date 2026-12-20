@@ -17,9 +17,9 @@ const FACTS = [
 ]
 
 const JUMPS = [
-  { section: "/#work", href: "/#work", caption: "4 systems" },
-  { section: "/#activity", href: "/#github", caption: "GitHub graph" },
-  { section: "/#stack", href: "/#stack", caption: "tools I use" },
+  { section: "/#work", href: "/#work" },
+  { section: "/#activity", href: "/#github" },
+  { section: "/#stack", href: "/#stack" },
 ].map((jump) => {
   const index = NAV_ITEMS.findIndex((item) => item.href === jump.section)
   return { ...jump, name: NAV_ITEMS[index].name, number: String(index + 1).padStart(2, "0") }
@@ -98,10 +98,7 @@ export default function Hero() {
                 {jump.number}
                 <ArrowDownRight className="h-3.5 w-3.5 transition-transform group-hover/jump:translate-x-0.5 group-hover/jump:translate-y-0.5" />
               </span>
-              <span>
-                <span className="block font-pixel text-[19px] leading-none">{jump.name}</span>
-                <span className="mt-1.5 block font-mono text-[11px] opacity-70">{jump.caption}</span>
-              </span>
+              <span className="font-pixel text-[19px] leading-none">{jump.name}</span>
             </SectionLink>
           ))}
         </nav>

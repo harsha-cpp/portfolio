@@ -6,7 +6,6 @@ import { useEffect, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { Menu, Search, X } from "lucide-react"
 import { NAV_ITEMS, SOCIALS, SPECIAL_PAGES } from "@/lib/data"
-import ThemeToggle from "@/components/theme-toggle"
 import HomeLink from "@/components/shell/home-link"
 import SectionLink from "@/components/shell/section-link"
 import { OPEN_PALETTE_EVENT } from "@/components/command-palette"
@@ -47,7 +46,6 @@ export default function MobileBar() {
           >
             <Search className="h-4 w-4" />
           </button>
-          <ThemeToggle />
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
