@@ -1,15 +1,16 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowUpRight, Check, X } from "lucide-react"
+import { ArrowUpRight, Check, ListChecks, Lock, Plug, ScanSearch, Target, X } from "lucide-react"
+import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
 
 const TOPICS = [
-  { id: "how", label: "How it works" },
-  { id: "rules", label: "119 rules" },
-  { id: "replay", label: "Zero misses" },
-  { id: "safe", label: "Read-only" },
-  { id: "fit", label: "Fits your stack" },
+  { id: "how", label: "How it works", icon: ScanSearch },
+  { id: "rules", label: "119 rules", icon: ListChecks },
+  { id: "replay", label: "Zero misses", icon: Target },
+  { id: "safe", label: "Read-only", icon: Lock },
+  { id: "fit", label: "Fits your stack", icon: Plug },
 ] as const
 
 type TopicId = (typeof TOPICS)[number]["id"]
@@ -146,26 +147,39 @@ export default function Operset() {
         It checks every schema change before it ships, explains in plain English what it would lock and for how long, and writes the safe version.
       </p>
 
-      <div role="tablist" aria-label="About Operset" className="mt-6 flex flex-wrap gap-2">
-        {TOPICS.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            id={`operset-tab-${t.id}`}
-            aria-selected={topic === t.id}
-            aria-controls={`operset-panel-${t.id}`}
-            onClick={() => setTopic(t.id)}
-            className={cn(
-              "rounded-[4px] border px-3 py-1.5 font-mono text-[12px] transition-colors",
-              topic === t.id
-                ? "border-primary bg-primary text-primary-foreground"
-                : "border-border text-muted-foreground hover:border-foreground hover:text-foreground",
-            )}
-          >
-            {t.label}
-          </button>
-        ))}
+      <div className="scrollbar-none -mx-5 mt-6 overflow-x-auto px-5 sm:mx-0 sm:px-0">
+        <div role="tablist" aria-label="About Operset" className="inline-flex gap-1 rounded-lg border border-border bg-background p-1 sm:flex sm:w-full">
+          {TOPICS.map((t) => {
+            const active = topic === t.id
+            const Icon = t.icon
+            return (
+              <button
+                key={t.id}
+                type="button"
+                role="tab"
+                id={`operset-tab-${t.id}`}
+                aria-selected={active}
+                aria-controls={`operset-panel-${t.id}`}
+                onClick={() => setTopic(t.id)}
+                className={cn(
+                  "relative flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-2 text-[13.5px] font-medium tracking-[-0.01em] transition-colors sm:flex-1 sm:px-2",
+                  active ? "text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                )}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="operset-tab"
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-md bg-primary"
+                    transition={{ type: "spring", stiffness: 500, damping: 38 }}
+                  />
+                )}
+                <Icon className="relative h-3.5 w-3.5 shrink-0" />
+                <span className="relative">{t.label}</span>
+              </button>
+            )
+          })}
+        </div>
       </div>
 
       <div className="mt-5 grid border-t border-dashed border-border pt-5">
