@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import { projects, type Project } from "@/lib/data"
 import Reveal from "@/components/home/reveal"
 import SectionHeading from "@/components/home/section-heading"
+import Operset from "@/components/home/operset"
 
 const WORK_ORDER = ["openlinear", "blade", "carmen-anpr", "entity"]
 
@@ -150,6 +151,10 @@ export default function Projects() {
         }
         aside="Backends, data pipelines and the infrastructure around them. Open one for the stack, or go straight to its case study."
       />
+
+      <Reveal className="mb-10">
+        <Operset />
+      </Reveal>
 
       <div className="space-y-1">
         {featured.map((project, i) => (
