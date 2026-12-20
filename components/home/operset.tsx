@@ -6,7 +6,7 @@ import { motion } from "framer-motion"
 import { cn } from "@/lib/utils"
 
 const TOPICS = [
-  { id: "how", label: "How it works", icon: ScanSearch },
+  { id: "locks", label: "Catches locks", icon: ScanSearch },
   { id: "rules", label: "119 rules", icon: ListChecks },
   { id: "replay", label: "Zero misses", icon: Target },
   { id: "safe", label: "Read-only", icon: Lock },
@@ -43,7 +43,7 @@ function Chips({ items }: { items: string[] }) {
 }
 
 function Panel({ id }: { id: TopicId }) {
-  if (id === "how")
+  if (id === "locks")
     return (
       <div className="border border-border bg-background font-mono text-[12px] leading-relaxed">
         <p className="flex items-center justify-between border-b border-border px-3 py-2 text-[11px] text-muted-foreground">
@@ -115,42 +115,34 @@ function Panel({ id }: { id: TopicId }) {
 }
 
 export default function Operset() {
-  const [topic, setTopic] = useState<TopicId>("how")
+  const [topic, setTopic] = useState<TopicId>("locks")
 
   return (
     <article
       aria-labelledby="operset-title"
       className="relative border border-foreground bg-card p-5 shadow-[4px_4px_0_0_hsl(var(--primary))] sm:p-7"
     >
-      <div className="flex items-center justify-between gap-4">
-        <p className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[13px] font-medium text-primary">
-          <span aria-hidden="true" className="relative flex h-2 w-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60 motion-reduce:animate-none" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
-          </span>
-          Now building
-        </p>
+      <div className="flex items-start justify-between gap-4">
+        <h3 id="operset-title" className="font-pixel text-[34px] font-medium leading-none">
+          Operset
+        </h3>
         <a
           href="https://operset.com"
           target="_blank"
           rel="noopener noreferrer"
-          className="group/site inline-flex items-center gap-1.5 rounded-md border border-border px-3 py-1.5 text-[13px] font-medium text-foreground/90 transition-colors hover:border-primary hover:text-primary"
+          className="group/site inline-flex shrink-0 items-center gap-1.5 border border-foreground bg-background px-3 py-1.5 text-[13px] font-medium shadow-[2px_2px_0_0_hsl(var(--foreground))] transition-[transform,box-shadow,color] hover:-translate-x-px hover:-translate-y-px hover:text-primary hover:shadow-[3px_3px_0_0_hsl(var(--foreground))]"
         >
           operset.com
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/site:-translate-y-0.5 group-hover/site:translate-x-0.5" />
         </a>
       </div>
-
-      <h3 id="operset-title" className="mt-5 font-pixel text-[34px] font-medium leading-none">
-        Operset
-      </h3>
       <p className="mt-3 text-lg font-medium leading-snug">PostgreSQL migration safety, before production.</p>
       <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
         It checks every schema change before it ships, explains in plain English what it would lock and for how long, and writes the safe version.
       </p>
 
-      <div className="scrollbar-none -mx-5 mt-6 overflow-x-auto px-5 sm:mx-0 sm:px-0">
-        <div role="tablist" aria-label="About Operset" className="inline-flex gap-1 rounded-lg border border-border bg-background p-1 sm:flex sm:w-full">
+      <div className="scrollbar-none -mx-5 mt-6 overflow-x-auto px-5 pb-1 sm:mx-0 sm:pl-0 sm:pr-1">
+        <div role="tablist" aria-label="About Operset" className="inline-flex divide-x divide-foreground border border-foreground bg-background shadow-[3px_3px_0_0_hsl(var(--foreground))] sm:flex sm:w-full">
           {TOPICS.map((t) => {
             const active = topic === t.id
             const Icon = t.icon
@@ -164,7 +156,7 @@ export default function Operset() {
                 aria-controls={`operset-panel-${t.id}`}
                 onClick={() => setTopic(t.id)}
                 className={cn(
-                  "relative flex items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-3 py-2 text-[13.5px] font-medium tracking-[-0.01em] transition-colors sm:flex-1 sm:px-2",
+                  "relative flex items-center justify-center gap-1.5 whitespace-nowrap px-3.5 py-2.5 text-[13.5px] font-medium tracking-[-0.01em] transition-colors sm:flex-1 sm:px-2",
                   active ? "text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground",
                 )}
               >
@@ -172,7 +164,7 @@ export default function Operset() {
                   <motion.span
                     layoutId="operset-tab"
                     aria-hidden="true"
-                    className="absolute inset-0 rounded-md bg-primary"
+                    className="absolute inset-0 bg-primary"
                     transition={{ type: "spring", stiffness: 500, damping: 38 }}
                   />
                 )}
@@ -184,7 +176,7 @@ export default function Operset() {
         </div>
       </div>
 
-      <div className="mt-5 grid border-t border-dashed border-border pt-5">
+      <div className="mt-4 grid border-t border-dashed border-border pt-5">
         {TOPICS.map((t) => (
           <div
             key={t.id}
