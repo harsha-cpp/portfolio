@@ -66,7 +66,9 @@ export default function Activity() {
         aside="A year of commits on GitHub, and pull requests merged into tools other developers depend on every day."
       />
       <Reveal>
-        <GithubActivity />
+        <div id="github" className="scroll-mt-10">
+          <GithubActivity />
+        </div>
       </Reveal>
       <Reveal className="mt-12">
         <p className="eyebrow mb-4">Merged upstream</p>

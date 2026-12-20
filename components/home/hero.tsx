@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react"
-import { ArrowDown, ArrowUpRight, Download } from "lucide-react"
-import { FEATURES } from "@/lib/data"
+import { ArrowDownRight, ArrowUpRight, Download } from "lucide-react"
+import { FEATURES, NAV_ITEMS } from "@/lib/data"
+import { cn } from "@/lib/utils"
 import DeskScene from "@/components/home/desk-scene"
 import SectionLink from "@/components/shell/section-link"
 
@@ -14,6 +15,15 @@ const FACTS = [
   { value: "70+", label: "schema migrations shipped to production" },
   { value: "~50%", label: "faster chip verification with an agent pipeline" },
 ]
+
+const JUMPS = [
+  { section: "/#work", href: "/#work", caption: "4 systems" },
+  { section: "/#activity", href: "/#github", caption: "GitHub graph" },
+  { section: "/#stack", href: "/#stack", caption: "tools I use" },
+].map((jump) => {
+  const index = NAV_ITEMS.findIndex((item) => item.href === jump.section)
+  return { ...jump, name: NAV_ITEMS[index].name, number: String(index + 1).padStart(2, "0") }
+})
 
 function SiteLink({ site }: { site: string }) {
   return (
@@ -70,10 +80,31 @@ export default function Hero() {
             Download Resume
           </a>
         )}
-        <SectionLink href="/#work" className={FEATURES.resume ? "btn-secondary" : "btn-primary"}>
-          View Work
-          <ArrowDown className="h-4 w-4" />
-        </SectionLink>
+        <nav
+          aria-label="Jump to"
+          className="grid w-full grid-cols-3 rounded-[4px] border border-foreground bg-card shadow-[3px_3px_0_0_hsl(var(--foreground))] sm:w-auto"
+        >
+          {JUMPS.map((jump, i) => (
+            <SectionLink
+              key={jump.href}
+              href={jump.href}
+              className={cn(
+                "group/jump flex flex-col gap-3 px-4 py-3 transition-colors sm:min-w-[150px]",
+                i > 0 && "border-l border-foreground",
+                i === 0 ? "bg-primary text-primary-foreground" : "hover:bg-primary hover:text-primary-foreground",
+              )}
+            >
+              <span className="flex items-center justify-between font-mono text-[11px] tabular-nums opacity-70">
+                {jump.number}
+                <ArrowDownRight className="h-3.5 w-3.5 transition-transform group-hover/jump:translate-x-0.5 group-hover/jump:translate-y-0.5" />
+              </span>
+              <span>
+                <span className="block font-pixel text-[19px] leading-none">{jump.name}</span>
+                <span className="mt-1.5 block font-mono text-[11px] opacity-70">{jump.caption}</span>
+              </span>
+            </SectionLink>
+          ))}
+        </nav>
         <DeskScene className="ml-auto lg:hidden" />
       </div>
     </header>
