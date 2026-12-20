@@ -1,11 +1,11 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Now - Harsha Tummalapalli",
+  title: "Now - harsha",
   description:
     "What I'm currently working on, learning, reading, and listening to. A living document, updated whenever life shifts.",
   openGraph: {
-    title: "Now - Harsha Tummalapalli",
+    title: "Now - harsha",
     description:
       "What I'm currently working on, learning, reading, and listening to.",
     type: "article",

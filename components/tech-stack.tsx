@@ -132,7 +132,7 @@ export default function TechStack() {
     <section id="stack" aria-labelledby="stack-title" className="container-page py-16 sm:py-20">
       <SectionHeading
         id="stack-title"
-        variant="numeral"
+        variant="tab"
         eyebrow="Stack"
         title={
           <>

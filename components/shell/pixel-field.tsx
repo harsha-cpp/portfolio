@@ -7,6 +7,9 @@ type Mode = "life" | "rain" | "sign"
 
 const CELL = 8
 const GAP = 1
+const LIFE_STEP = 170
+const SIGN_STEP = 33
+const FADE_MS = 110
 
 const GLYPHS: Record<string, string[]> = {
   H: ["10001", "10001", "10001", "11111", "10001", "10001", "10001"],
@@ -16,12 +19,12 @@ const GLYPHS: Record<string, string[]> = {
 }
 const SIGN = "HARSHA"
 
-type Particle = { hx: number; hy: number; x: number; y: number; vx: number; vy: number }
+type Particle = { hx: number; hy: number; x: number; y: number; px: number; py: number; vx: number; vy: number }
 
 function readColor(probe: HTMLElement, value: string) {
   probe.style.color = value
   const m = getComputedStyle(probe).color.match(/\d+(\.\d+)?/g)
-  return m ? m.slice(0, 3).join(",") : "0,0,0"
+  return m ? `rgb(${m.slice(0, 3).join(",")})` : "rgb(0,0,0)"
 }
 
 export default function PixelField({ mode, className }: { mode: Mode; className?: string }) {
@@ -37,18 +40,24 @@ export default function PixelField({ mode, className }: { mode: Mode; className?
     probe.style.display = "none"
     document.body.appendChild(probe)
 
-    let ink = "0,0,0"
-    let accent = "220,70,40"
+    let ink = "rgb(0,0,0)"
+    let accent = "rgb(220,70,40)"
     const readTheme = () => {
       ink = readColor(probe, "hsl(var(--foreground))")
       accent = readColor(probe, "hsl(var(--primary))")
     }
     readTheme()
 
+    const backdrop = document.createElement("canvas")
+    let width = 0
+    let height = 0
+    let dpr = 1
     let cols = 0
     let rows = 0
     let grid = new Uint8Array(0)
     let age = new Uint16Array(0)
+    let inkAlpha = new Float32Array(0)
+    let accentAlpha = new Float32Array(0)
     let drops: { y: number; speed: number; len: number }[] = []
     let particles: Particle[] = []
     let sparkles: { x: number; y: number; t: number }[] = []
@@ -68,7 +77,7 @@ export default function PixelField({ mode, className }: { mode: Mode; className?
               for (let sx = 0; sx < scale; sx++) {
                 const hx = ox + (i * 6 + gx) * scale + sx
                 const hy = oy + gy * scale + sy
-                particles.push({ hx, hy, x: hx, y: hy, vx: 0, vy: 0 })
+                particles.push({ hx, hy, x: hx, y: hy, px: hx, py: hy, vx: 0, vy: 0 })
               }
             }
           }
@@ -86,13 +95,33 @@ export default function PixelField({ mode, className }: { mode: Mode; className?
 
     const newDrop = (top = false) => ({
       y: top ? -Math.random() * rows : Math.random() * rows,
-      speed: 0.18 + Math.random() * 0.5,
+      speed: (0.18 + Math.random() * 0.5) / 50,
       len: 3 + Math.floor(Math.random() * 9),
     })
 
+    const paintBackdrop = () => {
+      backdrop.width = canvas.width
+      backdrop.height = canvas.height
+      const b = backdrop.getContext("2d")
+      if (!b) return
+      b.setTransform(dpr, 0, 0, dpr, 0, 0)
+      b.fillStyle = ink
+      b.globalAlpha = 0.035
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) b.fillRect(x * CELL, y * CELL, CELL - GAP, CELL - GAP)
+      }
+    }
+
+    const lifeTargets = (i: number) => {
+      if (!grid[i]) return [0, 0]
+      return age[i] <= 1 ? [0, 0.85] : [Math.max(0.14, 0.42 - age[i] * 0.02), 0]
+    }
+
     const resize = () => {
-      const { width, height } = canvas.getBoundingClientRect()
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      const rect = canvas.getBoundingClientRect()
+      width = rect.width
+      height = rect.height
+      dpr = Math.min(window.devicePixelRatio || 1, 2)
       canvas.width = Math.round(width * dpr)
       canvas.height = Math.round(height * dpr)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
@@ -100,14 +129,21 @@ export default function PixelField({ mode, className }: { mode: Mode; className?
       rows = Math.max(1, Math.floor(height / CELL))
       grid = new Uint8Array(cols * rows)
       age = new Uint16Array(cols * rows)
-      if (mode === "life") seedLife()
+      inkAlpha = new Float32Array(cols * rows)
+      accentAlpha = new Float32Array(cols * rows)
+      if (mode === "life") {
+        seedLife()
+        for (let i = 0; i < grid.length; i++) [inkAlpha[i], accentAlpha[i]] = lifeTargets(i)
+      }
       if (mode === "sign") buildSign()
       drops = Array.from({ length: cols }, () => newDrop())
-      draw()
+      paintBackdrop()
+      draw(1)
     }
 
-    const cell = (x: number, y: number, rgb: string, a: number) => {
-      ctx.fillStyle = `rgba(${rgb},${a})`
+    const cell = (x: number, y: number, a: number) => {
+      if (a <= 0.004) return
+      ctx.globalAlpha = a
       ctx.fillRect(x * CELL, y * CELL, CELL - GAP, CELL - GAP)
     }
 
@@ -136,42 +172,20 @@ export default function PixelField({ mode, className }: { mode: Mode; className?
       if (alive < grid.length * 0.035) seedLife(0.12)
     }
 
-    const draw = () => {
-      const { width, height } = canvas.getBoundingClientRect()
-      ctx.clearRect(0, 0, width, height)
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) cell(x, y, ink, 0.035)
-      }
-      if (mode === "life") {
-        for (let i = 0; i < grid.length; i++) {
-          if (!grid[i]) continue
-          const x = i % cols
-          const y = (i / cols) | 0
-          if (age[i] <= 1) cell(x, y, accent, 0.85)
-          else cell(x, y, ink, Math.max(0.14, 0.42 - age[i] * 0.02))
-        }
-      } else if (mode === "sign") {
-        sparkles.forEach((sp) => cell(sp.x, sp.y, sp.t > 0.7 ? accent : ink, Math.sin(sp.t * Math.PI) * 0.5))
-        particles.forEach((pt) => {
-          const off = Math.abs(pt.x - pt.hx) + Math.abs(pt.y - pt.hy)
-          cell(Math.round(pt.x), Math.round(pt.y), off > 0.6 ? accent : ink, off > 0.6 ? 0.9 : 0.78)
-        })
-      } else {
-        drops.forEach((d, x) => {
-          const head = Math.floor(d.y)
-          for (let k = 0; k < d.len; k++) {
-            const y = head - k
-            if (y < 0 || y >= rows) continue
-            if (k === 0) cell(x, y, accent, 0.9)
-            else cell(x, y, ink, 0.32 * (1 - k / d.len))
-          }
-        })
+    const fadeLife = (dt: number) => {
+      const k = 1 - Math.exp(-dt / FADE_MS)
+      for (let i = 0; i < grid.length; i++) {
+        const fresh = grid[i] && age[i] <= 1
+        const ti = grid[i] && !fresh ? Math.max(0.14, 0.42 - age[i] * 0.02) : 0
+        const ta = fresh ? 0.85 : 0
+        inkAlpha[i] += (ti - inkAlpha[i]) * k
+        accentAlpha[i] += (ta - accentAlpha[i]) * k
       }
     }
 
-    const stepRain = () => {
+    const stepRain = (dt: number) => {
       drops.forEach((d, x) => {
-        d.y += d.speed
+        d.y += d.speed * dt
         if (d.y - d.len > rows) drops[x] = newDrop(true)
       })
     }
@@ -179,6 +193,8 @@ export default function PixelField({ mode, className }: { mode: Mode; className?
     const stepSign = () => {
       const R = 7
       for (const pt of particles) {
+        pt.px = pt.x
+        pt.py = pt.y
         let fx = (pt.hx - pt.x) * 0.09
         let fy = (pt.hy - pt.y) * 0.09
         const dx = pt.x - pointer.x
@@ -200,17 +216,78 @@ export default function PixelField({ mode, className }: { mode: Mode; className?
       }
     }
 
+    const draw = (blend: number) => {
+      if (!backdrop.width || !backdrop.height) return
+      ctx.globalAlpha = 1
+      ctx.clearRect(0, 0, width, height)
+      ctx.setTransform(1, 0, 0, 1, 0, 0)
+      ctx.drawImage(backdrop, 0, 0)
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+
+      if (mode === "life") {
+        ctx.fillStyle = ink
+        for (let i = 0; i < grid.length; i++) cell(i % cols, (i / cols) | 0, inkAlpha[i])
+        ctx.fillStyle = accent
+        for (let i = 0; i < grid.length; i++) cell(i % cols, (i / cols) | 0, accentAlpha[i])
+      } else if (mode === "sign") {
+        for (const sp of sparkles) {
+          ctx.fillStyle = sp.t > 0.7 ? accent : ink
+          cell(sp.x, sp.y, Math.sin(sp.t * Math.PI) * 0.5)
+        }
+        for (const pt of particles) {
+          const x = pt.px + (pt.x - pt.px) * blend
+          const y = pt.py + (pt.y - pt.py) * blend
+          const off = Math.abs(x - pt.hx) + Math.abs(y - pt.hy)
+          ctx.fillStyle = off > 0.6 ? accent : ink
+          if (off < 0.05) cell(pt.hx, pt.hy, 0.78)
+          else cell(x, y, off > 0.6 ? 0.9 : 0.78)
+        }
+      } else {
+        drops.forEach((d, x) => {
+          const top = Math.max(0, Math.ceil(d.y - d.len))
+          const bottom = Math.min(rows - 1, Math.floor(d.y) + 1)
+          for (let y = top; y <= bottom; y++) {
+            const dist = d.y - y
+            if (dist > 0) {
+              ctx.fillStyle = ink
+              cell(x, y, 0.32 * Math.max(0, 1 - dist / d.len) * Math.min(1, dist))
+            }
+            ctx.fillStyle = accent
+            cell(x, y, 0.9 * Math.max(0, 1 - Math.abs(dist)))
+          }
+        })
+      }
+      ctx.globalAlpha = 1
+    }
+
     let raf = 0
     let last = 0
-    const interval = mode === "life" ? 150 : mode === "sign" ? 33 : 50
+    let acc = 0
+    let visible = true
     const loop = (t: number) => {
       raf = requestAnimationFrame(loop)
-      if (document.hidden || t - last < interval) return
+      const dt = last ? Math.min(t - last, 100) : 16
       last = t
-      if (mode === "life") stepLife()
-      else if (mode === "sign") stepSign()
-      else stepRain()
-      draw()
+      if (document.hidden || !visible) return
+      if (mode === "life") {
+        acc += dt
+        if (acc >= LIFE_STEP) {
+          acc %= LIFE_STEP
+          stepLife()
+        }
+        fadeLife(dt)
+        draw(1)
+      } else if (mode === "sign") {
+        acc += dt
+        while (acc >= SIGN_STEP) {
+          acc -= SIGN_STEP
+          stepSign()
+        }
+        draw(acc / SIGN_STEP)
+      } else {
+        stepRain(dt)
+        draw(1)
+      }
     }
 
     const onPointer = (e: PointerEvent) => {
@@ -230,14 +307,22 @@ export default function PixelField({ mode, className }: { mode: Mode; className?
           age[y * cols + x] = 1
         }
       }
-      if (reduce) draw()
+      if (reduce) {
+        for (let i = 0; i < grid.length; i++) [inkAlpha[i], accentAlpha[i]] = lifeTargets(i)
+        draw(1)
+      }
     }
 
     const ro = new ResizeObserver(resize)
     ro.observe(canvas)
+    const io = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+    })
+    io.observe(canvas)
     const mo = new MutationObserver(() => {
       readTheme()
-      draw()
+      paintBackdrop()
+      draw(1)
     })
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] })
     const onLeave = () => {
@@ -250,6 +335,7 @@ export default function PixelField({ mode, className }: { mode: Mode; className?
     return () => {
       cancelAnimationFrame(raf)
       ro.disconnect()
+      io.disconnect()
       mo.disconnect()
       canvas.removeEventListener("pointermove", onPointer)
       canvas.removeEventListener("pointerleave", onLeave)

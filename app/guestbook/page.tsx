@@ -4,11 +4,11 @@ import GuestbookForm from "@/components/guestbook-form"
 import { FEATURES } from "@/lib/data"
 
 export const metadata: Metadata = {
-  title: "Guestbook - Harsha Tummalapalli",
+  title: "Guestbook - harsha",
   description:
     "Leave a message. A small, public corner of the internet where you can say hello, share a thought, or simply mark your visit.",
   openGraph: {
-    title: "Guestbook - Harsha Tummalapalli",
+    title: "Guestbook - harsha",
     description:
       "Leave a message. A small, public corner of the internet where you can say hello.",
     type: "article",

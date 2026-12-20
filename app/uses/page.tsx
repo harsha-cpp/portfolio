@@ -5,11 +5,11 @@ import { usesData, SITE } from "@/lib/data"
 import MonsterFuel from "@/components/monster-fuel"
 
 export const metadata: Metadata = {
-    title: "Workspace | Harsha Tummalapalli",
+    title: "Workspace | harsha",
   description:
     "The hardware, software, CLI tools, and apps I use every day to build, ship, and think.",
   openGraph: {
-  title: "Workspace | Harsha Tummalapalli",
+  title: "Workspace | harsha",
     description:
       "The hardware, software, CLI tools, and apps I use every day to build, ship, and think.",
     type: "website",

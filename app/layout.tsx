@@ -6,6 +6,7 @@ import { cn } from "@/lib/utils"
 import Providers from "@/components/providers"
 import LeftRail from "@/components/shell/left-rail"
 import RightRail from "@/components/shell/right-rail"
+import { MobilePets, PetsProvider } from "@/components/shell/rail-pet"
 import MobileBar from "@/components/shell/mobile-bar"
 import SiteFooter from "@/components/shell/site-footer"
 import CommandPalette from "@/components/command-palette"
@@ -16,7 +17,7 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" })
 const pixel = Pixelify_Sans({ subsets: ["latin"], variable: "--font-pixel" })
 
 const description =
-  "Harsha Tummalapalli is a software engineer focused on interfaces and the web: production React, Next.js and TypeScript apps with motion, 3D and careful detail."
+  "harsha is a backend engineer who designs and runs production systems in Go, Python and PostgreSQL: APIs, job queues, data pipelines and the infrastructure underneath them."
 
 const socialCover = {
   url: "/social/cover.png",
@@ -28,24 +29,22 @@ const socialCover = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://harsha16x.dev"),
   title: {
-    default: "Harsha Tummalapalli: Software Engineer, Interfaces & Web",
-    template: "%s · Harsha Tummalapalli",
+    default: "harsha: Backend Engineer (Go, Python, PostgreSQL)",
+    template: "%s · harsha",
   },
   description,
   keywords: [
     "Harsha Tummalapalli",
+    "harsha16x",
+    "Backend engineer",
     "Software engineer",
-    "Interface engineer",
-    "Web developer",
-    "React",
-    "TypeScript",
-    "Next.js",
-    "Framer Motion",
-    "GSAP",
-    "Three.js",
-    "Rive",
     "Go",
+    "Python",
     "PostgreSQL",
+    "Redis",
+    "Distributed systems",
+    "APIs",
+    "Data pipelines",
   ],
   authors: [{ name: "Harsha Tummalapalli" }],
   creator: "Harsha Tummalapalli",
@@ -53,14 +52,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://harsha16x.dev",
-    title: "Harsha Tummalapalli",
+    title: "harsha: Backend Engineer",
     description,
-    siteName: "Harsha Tummalapalli",
+    siteName: "harsha",
     images: [socialCover],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Harsha Tummalapalli",
+    title: "harsha: Backend Engineer",
     description,
     creator: "@harsha16x",
     images: [socialCover],
@@ -81,17 +80,20 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <link rel="manifest" href="/manifest.json" />
       </head>
-      <body className={cn("min-h-screen bg-background font-sans antialiased", sans.variable, mono.variable, pixel.variable)}>
+      <body className={cn("min-h-screen bg-background font-sans antialiased lg:bg-rail", sans.variable, mono.variable, pixel.variable)}>
         <Providers>
-          <MobileBar />
-          <div className="grid min-h-screen lg:grid-cols-[minmax(240px,1fr)_minmax(0,760px)_minmax(240px,1fr)]">
-            <LeftRail />
-            <div className="flex min-w-0 flex-col overflow-x-clip border-border lg:border-x">
-              <main className="flex-1">{children}</main>
-              <SiteFooter />
+          <PetsProvider>
+            <MobileBar />
+            <div className="grid min-h-screen lg:grid-cols-[minmax(240px,1fr)_minmax(0,760px)_minmax(240px,1fr)]">
+              <LeftRail />
+              <div className="flex min-w-0 flex-col overflow-x-clip border-border bg-background lg:border-x">
+                <main className="flex-1">{children}</main>
+                <SiteFooter />
+              </div>
+              <RightRail />
             </div>
-            <RightRail />
-          </div>
+            <MobilePets />
+          </PetsProvider>
           <CommandPalette />
           <ConsoleEasterEgg />
         </Providers>

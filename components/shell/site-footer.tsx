@@ -31,7 +31,7 @@ export default function SiteFooter() {
       </div>
 
       <div className="flex h-[var(--rail-bar)] items-center justify-between gap-4 border-t border-border px-6 font-mono text-[11px] text-muted-foreground sm:px-10">
-        <p>© {new Date().getFullYear()} Harsha Tummalapalli</p>
+        <p>© {new Date().getFullYear()} harsha</p>
         <a href="#" className="transition-colors hover:text-foreground">
           Back to top ↑
         </a>

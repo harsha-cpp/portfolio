@@ -30,7 +30,7 @@ export default function RightRail() {
   const time = useIstClock()
 
   return (
-    <aside className="sticky top-0 hidden h-screen flex-col overflow-hidden lg:flex" aria-label="Socials">
+    <aside className="sticky top-0 hidden h-screen flex-col overflow-hidden [container-type:inline-size] lg:flex" aria-label="Socials">
       <div className="flex min-h-0 flex-1 flex-col gap-8 px-8 pt-10 xl:px-10">
         <div>
           <RailLabel>Socials</RailLabel>
@@ -84,7 +84,7 @@ export default function RightRail() {
         </div>
       </div>
 
-      <div className="relative h-[var(--rail-art)] shrink-0 [mask-image:linear-gradient(to_bottom,transparent,black_35%)]">
+      <div className="relative h-[calc(var(--rail-art)_-_min(72px,24.49cqw))] shrink-0 [mask-image:linear-gradient(to_bottom,transparent,black_35%)]">
         <PixelField mode="rain" />
       </div>
 

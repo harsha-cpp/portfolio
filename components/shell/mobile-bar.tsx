@@ -13,10 +13,12 @@ import { OPEN_PALETTE_EVENT } from "@/components/command-palette"
 import PixelField from "@/components/shell/pixel-field"
 import SocialIcon from "@/components/shell/social-icon"
 import { RailLabel } from "@/components/shell/left-rail"
+import { PetMenu, usePets } from "@/components/shell/rail-pet"
 
 export default function MobileBar() {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
+  const { tofu, gopher } = usePets()
 
   useEffect(() => setOpen(false), [pathname])
 
@@ -31,7 +33,7 @@ export default function MobileBar() {
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md lg:hidden">
       <div className="flex h-14 items-center justify-between px-5 sm:px-8">
         <HomeLink className="font-pixel text-[18px] leading-none">
-          Harsha <span className="text-muted-foreground">Tummalapalli</span>
+          harsha
         </HomeLink>
         <div className="flex items-center gap-2">
           <button
@@ -117,6 +119,13 @@ export default function MobileBar() {
                   </li>
                 ))}
               </ul>
+            </div>
+            <div className="mt-10">
+              <RailLabel>Pets</RailLabel>
+              <div className="flex gap-2">
+                <PetMenu pet={gopher} align="left" showName onAction={() => setOpen(false)} />
+                <PetMenu pet={tofu} align="left" showName onAction={() => setOpen(false)} />
+              </div>
             </div>
             <div className="relative -mx-5 mt-8 min-h-[160px] flex-1 [mask-image:linear-gradient(to_bottom,transparent,black_40%)] sm:-mx-8">
               <PixelField mode="life" />

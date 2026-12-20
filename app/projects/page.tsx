@@ -5,10 +5,10 @@ import { projects, SITE } from "@/lib/data"
 
 export const metadata: Metadata = {
   title: `Projects — ${SITE.name}`,
-  description: "All projects by Harsha Tummalapalli — open source, products, and experiments.",
+  description: "Backend systems, data pipelines, developer tools and experiments by harsha.",
   openGraph: {
     title: `Projects — ${SITE.name}`,
-    description: "All projects by Harsha Tummalapalli — open source, products, and experiments.",
+    description: "Backend systems, data pipelines, developer tools and experiments by harsha.",
     type: "website",
   },
 }

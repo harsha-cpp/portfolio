@@ -31,9 +31,10 @@ function ExperienceRow({ experience, index }: { experience: ExperienceEntry; ind
             </h3>
             <span className="shrink-0 font-mono text-[11px] tabular-nums text-muted-foreground">{experience.period}</span>
           </div>
-          <p className="mt-2 text-[15px] leading-relaxed text-muted-foreground">
+          <p className="mt-2 font-mono text-[11px] text-muted-foreground">
             {experience.company}, {experience.location}
           </p>
+          <p className="mt-2 text-[15px] leading-relaxed text-foreground/85">{experience.impact}</p>
           <p className="mt-3 font-mono text-[11px] text-muted-foreground/80">{experience.tags.join("  ·  ")}</p>
         </button>
 
@@ -77,6 +78,9 @@ function ExperienceRow({ experience, index }: { experience: ExperienceEntry; ind
   )
 }
 
+const current = experiences.filter((experience) => !experience.earlier)
+const earlier = experiences.filter((experience) => experience.earlier)
+
 export default function Experience() {
   return (
     <section id="experience" aria-labelledby="experience-title" className="py-16 sm:py-20">
@@ -91,14 +95,38 @@ export default function Experience() {
                 Where I&apos;ve <span className="serif-accent font-normal">worked.</span>
               </>
             }
-            aside="Tap a role to see what I shipped there."
+            aside="What changed because I was there. Tap a role for the details."
           />
 
           <div className="space-y-1">
-            {experiences.map((experience, index) => (
-              <ExperienceRow key={index} experience={experience} index={index} />
+            {current.map((experience, index) => (
+              <ExperienceRow key={experience.company} experience={experience} index={index} />
             ))}
           </div>
+
+          {earlier.length > 0 && (
+            <Reveal>
+              <div className="mt-8 flex flex-col gap-2 border-t border-dashed border-border pt-5 sm:flex-row sm:items-baseline sm:gap-6 sm:px-3">
+                <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Earlier</span>
+                <ul className="space-y-1.5">
+                  {earlier.map((experience) => (
+                    <li key={experience.company} className="text-[14px] leading-relaxed text-muted-foreground">
+                      <span className="text-foreground">{experience.title}</span>
+                      {", "}
+                      {experience.link ? (
+                        <a href={experience.link} target="_blank" rel="noopener noreferrer" className="underline-offset-4 transition-colors hover:text-primary hover:underline">
+                          {experience.company}
+                        </a>
+                      ) : (
+                        experience.company
+                      )}
+                      <span className="ml-2 font-mono text-[11px] tabular-nums">{experience.period}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Reveal>
+          )}
         </div>
       </div>
     </section>

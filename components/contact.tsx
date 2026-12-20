@@ -71,7 +71,7 @@ export default function Contact() {
     <section id="contact" aria-labelledby="contact-title" className="container-page py-16 sm:py-20">
       <SectionHeading
         id="contact-title"
-        variant="tab"
+        variant="progress"
         eyebrow="Contact"
         title={
           <>

@@ -7,6 +7,7 @@
     --rail-art: clamp(96px, calc(100vh - 690px), 42vh);
     --rail-bar: 4rem;
     --background: 43 33% 94%;
+    --rail: 40 20% 88%;
     --foreground: 40 8% 8%;
     --card: 45 45% 98%;
     --card-foreground: 40 8% 8%;
@@ -32,6 +33,7 @@
 
   .dark {
     --background: 30 6% 7%;
+    --rail: 30 6% 4%;
     --foreground: 42 30% 92%;
     --card: 36 6% 10%;
     --card-foreground: 42 30% 92%;

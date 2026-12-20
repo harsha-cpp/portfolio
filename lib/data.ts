@@ -3,8 +3,8 @@
 // ─────────────────────────────────────────────────────────────
 
 export const SITE = {
-  name: "Harsha Tummalapalli",
-  title: "Software Development Engineer",
+  name: "harsha",
+  title: "Backend Engineer",
   url: "https://harsha16x.dev",
   github: "https://github.com/harsha-cpp",
   linkedin: "https://www.linkedin.com/in/sri-harsha-tummalapalli/",
@@ -43,6 +43,9 @@ export interface Project {
   liveLink: string | null
   prototypeLink?: string
   featured: boolean
+  brief?: string
+  flow?: string
+  signal?: { value: string; label: string }
   overview?: string
   focusAreas?: string[]
   gallery?: {
@@ -79,6 +82,9 @@ export interface Project {
 export const projects: Project[] = [
   {
     "slug": "blade",
+    "brief": "Blocks patient data before it leaves Gmail or a web form.",
+    "flow": "Chrome MV3 → FastAPI → Celery on Redis → OCR worker → PostgreSQL",
+    "signal": { "value": "98.26%", "label": "entity F1 on 119 labelled documents" },
     "title": "Blade",
     "tagline": "Healthcare data protection at the point of entry.",
     "description": "A Chrome extension and Python backend that check outgoing Gmail messages and block sensitive patient data in web inputs.",
@@ -199,6 +205,9 @@ export const projects: Project[] = [
   },
   {
     "slug": "entity",
+    "brief": "Finds the same business across messy, multilingual records.",
+    "flow": "Normalize → disk-backed candidate index → LightGBM → sparse MiniLM rerank",
+    "signal": { "value": "0.970", "label": "macro F0.5 across 1.73M references" },
     "title": "Entity",
     "tagline": "Matching businesses across noisy, multilingual records.",
     "description": "An offline retrieval and ranking pipeline that resolves business records using bounded candidate search, LightGBM and sparse neural reranking.",
@@ -262,6 +271,9 @@ export const projects: Project[] = [
   },
   {
     "slug": "openlinear",
+    "brief": "A product manager that codes. Plan on a kanban board, an agent swarm ships the PRs.",
+    "flow": "Kanban board → agent swarm → git worktree per task → batch merge → GitHub PR",
+    "signal": { "value": "1:1", "label": "git worktree per task, so the swarm never collides" },
     "title": "OpenLinear",
     "tagline": "From a task on the board to a pull request.",
     "description": "A desktop workspace connecting a kanban board to local coding agents, isolated git worktrees and GitHub pull requests.",
@@ -381,6 +393,9 @@ export const projects: Project[] = [
   },
   {
     "slug": "carmen-anpr",
+    "brief": "Matches number plates against a police watchlist, even offline.",
+    "flow": "ffmpeg + OCR on device → SQLite outbox → idempotent Hono ingest → PostgreSQL",
+    "signal": { "value": "Offline", "label": "matching and field alerts keep working with no network" },
     "title": "Vahaan Watch",
     "tagline": "Plate matching that keeps working without a connection.",
     "description": "ANPR surveillance built at the request of A.P. Police, with local watchlist matching, field alerts and reliable event sync.",
@@ -448,6 +463,8 @@ export const projects: Project[] = [
   },
   {
     slug: "verin",
+    flow: "React → pre-signed S3 upload → Asynq on Redis → Go worker → PostgreSQL",
+    signal: { value: "-60%", label: "p95 upload latency" },
     title: "Verin",
     tagline: "Cloud-native document management built for audit trails",
     description:
@@ -626,7 +643,9 @@ export interface Experience {
   location: string
   tags: string[]
   link: string | null
+  impact: string
   achievements: string[]
+  earlier?: boolean
 }
 
 export const experiences: Experience[] = [
@@ -637,9 +656,10 @@ export const experiences: Experience[] = [
     location: "Shenzhen, China",
     tags: ["AI Agents", "OpenAI", "Anthropic", "OCR", "Verilog"],
     link: "https://topolabs.ai",
+    impact: "Agent pipeline that cut chip verification turnaround by about 50%.",
     achievements: [
-      "Built an AI verification copilot using OpenAI and Anthropic models to generate and validate Verilog test modules, integrating with proprietary test tooling for automated feedback loops.",
-      "Designed an OCR and parsing pipeline that converts chipset diagrams and test specifications across 20+ document formats into structured context for the agent, reducing verification turnaround by approximately 50% compared with prompting LLMs directly.",
+      "Cut verification turnaround by about 50% compared with prompting LLMs directly, using an OCR and parsing pipeline that turns chipset diagrams and test specifications in 20+ document formats into structured context for the agent.",
+      "Built a verification copilot on OpenAI and Anthropic models that generates Verilog test modules and validates them against proprietary test tooling in an automated feedback loop.",
     ],
   },
   {
@@ -649,12 +669,13 @@ export const experiences: Experience[] = [
     location: "Hyderabad, India",
     tags: ["Go", "PostgreSQL", "Redis", "Azure", "CI/CD"],
     link: "https://memolane.in",
+    impact: "First engineer: architecture, Azure infrastructure, 34 migrations to production and 11 hires.",
     achievements: [
-      "Designed the full stack architecture (Go API, Next.js, PostgreSQL, Redis), wrote Azure Bicep IaC, and deployed to Azure Container Apps with automated CI/CD.",
-      "Built a production recruitment platform. Shipped careers portal, applicant tracking, interview scheduling, admin panel with RBAC, email automation via Azure Communication Services. 34 migrations, 100+ commits.",
-      "Ran hiring end-to-end solo. Sourced, interviewed, and selected 11 employees across engineering, design, and operations. Automated status emails and onboarding communications.",
-      "Architected the consumer product. Authored the technical blueprint, benchmarked 35 features against market leaders, designed the database schema with pgvector for AI recall, and planned an 8-week roadmap.",
-      "Set up team operations. Configured the product monorepo (Bun, Turborepo, Elysia, Next.js, Expo), established GitHub workflows, and structured daily sprint execution with task assignment across 5 engineers.",
+      "Took a recruitment platform to production: careers portal, applicant tracking, interview scheduling, an admin panel with RBAC and email automation on Azure Communication Services, across 34 migrations and 100+ commits.",
+      "Designed the architecture (Go API, Next.js, PostgreSQL, Redis), wrote the infrastructure in Azure Bicep and shipped it to Azure Container Apps through automated CI/CD.",
+      "Designed the consumer product's PostgreSQL schema with pgvector for AI recall, wrote the technical blueprint, benchmarked 35 features against market leaders and planned an 8-week roadmap.",
+      "Set up the product monorepo (Bun, Turborepo, Elysia, Next.js, Expo), GitHub workflows and daily sprints for a team of 5 engineers.",
+      "Hired 11 people across engineering, design and operations on my own, and automated the status and onboarding emails.",
     ],
   },
   {
@@ -664,11 +685,12 @@ export const experiences: Experience[] = [
     location: "Amaravathi, India",
     tags: ["Go", "Gin", "REST APIs", "Observability"],
     link: "https://digitalfortress.in",
+    impact: "Go API serving 10,000+ students, with worker pools and observability built in.",
     achievements: [
-      "Built a Go/Gin backend for mess reviews and complaints serving a student population of 10,000+, streamlining daily institutional operations.",
-      "Designed RESTful APIs with structured routing, middleware, validation, and centralized error handling.",
-      "Built concurrent Go services using goroutine worker pools and added structured logging, health checks, and alerting to reduce incident triage time.",
-      "Mentored a junior developer building the companion mobile app, guiding API integration, code reviews, and release.",
+      "Served 10,000+ students with a Go/Gin backend for mess reviews and complaints that runs daily institutional operations.",
+      "Cut incident triage time by adding structured logging, health checks and alerting to concurrent Go services built on goroutine worker pools.",
+      "Designed the REST APIs with structured routing, middleware, validation and centralized error handling.",
+      "Mentored a junior developer through API integration, code review and release of the companion mobile app.",
     ],
   },
   {
@@ -678,6 +700,8 @@ export const experiences: Experience[] = [
     location: "Bengaluru, India",
     tags: ["Figma", "UI/UX", "Prototyping"],
     link: "https://netts.in",
+    impact: "Designed 20+ web and mobile screens for an EV mobility product.",
+    earlier: true,
     achievements: [
       "Designed 20+ responsive web and mobile screens covering landing pages, product showcases, EV station locators, pricing, and service documentation, translating UX research and wireframes into high-fidelity Figma prototypes.",
       "Owned the UI/UX design pipeline across desktop and mobile, from user research and information architecture to final handoff.",
@@ -757,10 +781,10 @@ export const changelog: ChangelogEntry[] = [
 // ── Navigation ──────────────────────────────────────────────
 
 export const NAV_ITEMS = [
-  { name: "Interfaces", href: "/#interfaces" },
-  { name: "Experience", href: "/#experience" },
-  { name: "Activity", href: "/#activity" },
   { name: "Work", href: "/#work" },
+  { name: "Experience", href: "/#experience" },
+  { name: "How I build", href: "/#approach" },
+  { name: "Activity", href: "/#activity" },
   { name: "Stack", href: "/#stack" },
   { name: "Contact", href: "/#contact" },
 ] as const
