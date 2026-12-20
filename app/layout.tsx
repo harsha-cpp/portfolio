@@ -23,7 +23,7 @@ const socialCover = {
   url: "/social/cover.png",
   width: 2400,
   height: 1260,
-  alt: "harsha, dev portfolio: the name in a decorative serif above a full-width pixel-art table holding a monitor, a lamp, an orange blob and a blue Go gopher.",
+  alt: "harsha, Dev Portfolio: the name and label in a decorative serif above a full-width pixel-art table holding a monitor, a lamp, an orange blob and a blue Go gopher.",
 }
 
 export const metadata: Metadata = {
