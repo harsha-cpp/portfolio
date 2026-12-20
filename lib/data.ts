@@ -98,7 +98,7 @@ export const projects: Project[] = [
     ],
     "technologies": ["TypeScript", "Python", "React", "FastAPI", "PostgreSQL", "Redis", "Celery", "spaCy", "Tesseract", "PaddleOCR", "Docker", "MinIO", "Vite", "Git"],
     "codeLink": "https://github.com/harsha-cpp/blade",
-    "liveLink": null,
+    "liveLink": "https://www.tryblade.in",
     "featured": true,
     "gallery": {
       "note": "Demo dashboard with synthetic data. Counts and verification results are illustrative.",

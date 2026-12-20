@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight, Github } from "lucide-react"
 import Link from "next/link"
 import { motion, AnimatePresence } from "framer-motion"
 import { projects, type Project } from "@/lib/data"
@@ -45,14 +45,13 @@ function Spec({ label, children }: { label: string; children: React.ReactNode })
   )
 }
 
-function ProjectRow({ project, index }: { project: Project; index: number }) {
-  const [open, setOpen] = useState(false)
+function ProjectRow({ project, index, open, onToggle }: { project: Project; index: number; open: boolean; onToggle: () => void }) {
   const stack = project.technologies ?? project.tags
 
   return (
     <Reveal delay={index * 0.07}>
       <div className={`group transition-colors hover:bg-muted/40 ${open ? "bg-muted/40" : ""}`}>
-        <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} className="block w-full py-5 text-left sm:px-3">
+        <button type="button" onClick={onToggle} aria-expanded={open} className="block w-full py-5 text-left sm:px-3">
           <h3 className="flex items-center font-pixel text-2xl font-medium">
             <span
               aria-hidden="true"
@@ -107,11 +106,19 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
                 </dl>
 
                 <div className="mt-6 flex flex-wrap items-center gap-3">
-                  {project.liveLink && (
+                  {project.liveLink ? (
                     <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="btn-primary group/live">
                       See it live
                       <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/live:-translate-y-0.5 group-hover/live:translate-x-0.5" />
                     </a>
+                  ) : (
+                    project.codeLink && (
+                      <a href={project.codeLink} target="_blank" rel="noopener noreferrer" className="btn-primary group/live">
+                        <Github className="h-3.5 w-3.5" />
+                        Source code
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/live:-translate-y-0.5 group-hover/live:translate-x-0.5" />
+                      </a>
+                    )
                   )}
                   <Link href={`/projects/${project.slug}`} className="btn-secondary group/link">
                     Read the case study
@@ -128,6 +135,8 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
 }
 
 export default function Projects() {
+  const [openSlug, setOpenSlug] = useState<string | null>(null)
+
   return (
     <section id="work" aria-labelledby="work-title" className="container-page py-16 sm:py-20">
       <SectionHeading
@@ -144,7 +153,13 @@ export default function Projects() {
 
       <div className="space-y-1">
         {featured.map((project, i) => (
-          <ProjectRow key={project.slug} project={project} index={i} />
+          <ProjectRow
+            key={project.slug}
+            project={project}
+            index={i}
+            open={openSlug === project.slug}
+            onToggle={() => setOpenSlug((slug) => (slug === project.slug ? null : project.slug))}
+          />
         ))}
       </div>
 
