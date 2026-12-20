@@ -106,22 +106,17 @@ function ProjectRow({ project, index }: { project: Project; index: number }) {
                   </Spec>
                 </dl>
 
-                <div className="mt-6 flex flex-wrap items-center gap-5">
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  {project.liveLink && (
+                    <a href={project.liveLink} target="_blank" rel="noopener noreferrer" className="btn-primary group/live">
+                      See it live
+                      <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/live:-translate-y-0.5 group-hover/live:translate-x-0.5" />
+                    </a>
+                  )}
                   <Link href={`/projects/${project.slug}`} className="btn-secondary group/link">
                     Read the case study
                     <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover/link:translate-x-0.5" />
                   </Link>
-                  {project.liveLink && (
-                    <a
-                      href={project.liveLink}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-mono text-[11px] text-muted-foreground transition-colors hover:text-primary"
-                    >
-                      live
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </a>
-                  )}
                 </div>
               </div>
             </motion.div>
