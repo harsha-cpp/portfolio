@@ -17,11 +17,11 @@ type TopicId = (typeof TOPICS)[number]["id"]
 const FRAMEWORKS = ["Raw SQL", "Rails", "Django", "Prisma", "Flyway", "Liquibase", "Alembic", "+3 more"]
 const TOOLING = ["GitHub Actions", "GitLab CI", "SARIF", "MCP"]
 
-function Stat({ value, label, note }: { value: string; label: string; note: string }) {
+function Stat({ value, label, note, plain = false }: { value: string; label: string; note: string; plain?: boolean }) {
   return (
     <div className="grid gap-5 sm:grid-cols-[minmax(10rem,auto)_minmax(0,1fr)] sm:items-end sm:gap-8">
       <div>
-        <p className="font-pixel text-[44px] leading-none text-primary tabular-nums">{value}</p>
+        <p className={cn("text-[44px] leading-none text-primary tabular-nums", plain ? "font-semibold tracking-[-0.03em]" : "font-pixel")}>{value}</p>
         <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">{label}</p>
       </div>
       <p className="text-[15px] leading-relaxed text-foreground/85">{note}</p>
@@ -74,6 +74,7 @@ function Panel({ id }: { id: TopicId }) {
   if (id === "replay")
     return (
       <Stat
+        plain
         value="1,575/1,575"
         label="risky statements flagged"
         note="In a replay on real PostgreSQL, it caught every statement that locks or rewrites a table. Zero misses."
