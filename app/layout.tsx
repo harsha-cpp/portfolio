@@ -23,7 +23,7 @@ const socialCover = {
   url: "/social/cover.png",
   width: 2400,
   height: 1260,
-  alt: "harsha, portfolio and proof of work at harsha16x.dev, beside a pixel-art browser window with an orange ribbon and cursor.",
+  alt: "harsha, backend engineer: systems that stay up. Go, Python, PostgreSQL, Redis and AWS, beside a pixel-art desk with two pixel pets, an orange blob and a blue Go gopher.",
 }
 
 export const metadata: Metadata = {
@@ -63,6 +63,13 @@ export const metadata: Metadata = {
     description,
     creator: "@harsha16x",
     images: [socialCover],
+  },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "48x48" },
+      { url: "/icon.svg", type: "image/svg+xml" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
   robots: { index: true, follow: true },
 }
