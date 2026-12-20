@@ -6,6 +6,8 @@
   :root {
     --rail-art: clamp(96px, calc(100vh - 690px), 42vh);
     --rail-bar: 4rem;
+    /* Past 1512px (a 14" MacBook) the rails barely grow and the middle column takes the extra width. */
+    --rail-w: min(calc(376px + (100vw - 1512px) * 0.15), 440px);
     --background: 43 33% 94%;
     --rail: 40 20% 88%;
     --foreground: 40 8% 8%;

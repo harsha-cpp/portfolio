@@ -73,8 +73,8 @@ export default function LeftRail() {
         <div className="relative">
           {desktop && (
             <>
-              <RailPet pet={gopher} boundsRef={railRef} className="absolute right-[58px] top-6 z-40" />
-              <RailPet pet={tofu} boundsRef={railRef} className="absolute right-1 top-9 z-40" />
+              <RailPet pet={gopher} boundsRef={railRef} className="absolute right-[58px] top-6 z-40 max-[1339px]:right-[38px]" />
+              <RailPet pet={tofu} boundsRef={railRef} className="absolute right-1 top-9 z-40 max-[1339px]:-right-4" />
               <CatchBall ball={ball} />
             </>
           )}
