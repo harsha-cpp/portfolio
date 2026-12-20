@@ -88,7 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           <PetsProvider>
             <MobileBar />
-            <div className="grid min-h-screen lg:grid-cols-[minmax(240px,1fr)_minmax(0,760px)_minmax(240px,1fr)] min-[1513px]:grid-cols-[var(--rail-w)_minmax(0,1100px)_var(--rail-w)] min-[1513px]:justify-center">
+            <div className="grid min-h-screen lg:grid-cols-[minmax(240px,1fr)_minmax(0,760px)_minmax(240px,1fr)] min-[1801px]:grid-cols-[520px_minmax(0,1100px)_520px] min-[1801px]:justify-center">
               <LeftRail />
               <div className="flex min-w-0 flex-col overflow-x-clip border-border bg-background lg:border-x">
                 <main className="flex-1">{children}</main>
